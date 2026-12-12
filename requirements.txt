@@ -1,14 +1,16 @@
-# Tested with Python 3.15 on Windows 10/11 (CPU only). Python 3.10-3.12 also works.
-torch==2.15.0
-transformers==5.27.1
+# Tested with Python 3.15 on Windows 11 ARM (CPU only). Python 3.10-3.12 also works.
+# The LLM (Qwen2.5-1.5B-Instruct, Q4_K_M) is served by Ollama (https://ollama.com), NOT by torch/transformers:
+#   install Ollama, then `ollama pull qwen2.5:1.5b`, then `pip install -r requirements.txt`.
+requests==2.34.2
+# sentence-transformers is used only for the MiniLM retrieval embeddings; it pulls in torch (and
+# transformers) as its own dependencies, so they are intentionally not listed here.
 sentence-transformers==6.3.0
-accelerate==1.16.0
 numpy==2.5.5
 pandas==3.1.2
 matplotlib==3.11.2
 PyYAML==6.0.4
-# Optional: faiss is used automatically when installed (no wheels exist for Python 3.15,
-# retriever.py falls back to an exact NumPy inner-product search with identical results).
+# Optional: faiss is used automatically when installed. There are no wheels for Python 3.15 / Windows ARM,
+# so retriever.py falls back to an exact NumPy inner-product search with identical results.
 faiss-cpu==1.12.0; python_version < "3.15"
 # Optional web UI (python app.py)
 # gradio

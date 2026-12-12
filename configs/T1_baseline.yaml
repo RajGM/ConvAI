@@ -1,6 +1,6 @@
 # T1: prompt-only baseline (no retrieval)
 name: T1_baseline
-model: Qwen/Qwen2.5-1.5B-Instruct
+model: qwen2.5:1.5b
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 seed: 42
 temperature: 0          # 0 => greedy decoding (deterministic)

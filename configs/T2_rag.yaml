@@ -1,6 +1,6 @@
 # T2: T1 + top-3 retrieved knowledge-base chunks inserted as context
 name: T2_rag
-model: Qwen/Qwen2.5-1.5B-Instruct
+model: qwen2.5:1.5b
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 seed: 42
 temperature: 0
@@ -9,6 +9,7 @@ history_window: 6
 rag:
   enabled: true
   top_k: 3
+  kb_dirs: [kb]
 system_prompt: |
   You are CamStart, a helpful assistant for Cambridge international students.
   Keep every answer brief: at most 100 words.

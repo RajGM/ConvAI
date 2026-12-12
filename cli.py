@@ -6,17 +6,28 @@ Commands: /reset  start a new session (memory cleared)   /quit  exit
 """
 import argparse
 
-from chatbot import Chatbot
+from chatbot import Chatbot, OllamaUnavailable, load_config
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="CamStart command-line chat")
     ap.add_argument("--config", default="configs/T2_rag.yaml")
     ap.add_argument("--log-dir", default=None, help="where session JSON logs are written (default: logs/)")
+    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--temperature", type=float, default=None)
+    ap.add_argument("--top_p", type=float, default=None)
     args = ap.parse_args()
 
-    bot = Chatbot(args.config, log_dir=args.log_dir)
-    print(f"CamStart ({bot.cfg['name']}, {bot.log['model']}). Type /reset for a new session, /quit to exit.")
+    cfg = load_config(args.config)
+    for key in ("seed", "temperature", "top_p"):
+        if getattr(args, key) is not None:
+            cfg[key] = getattr(args, key)
+    try:
+        bot = Chatbot(cfg, log_dir=args.log_dir)
+    except OllamaUnavailable as e:
+        raise SystemExit(f"Error: {e}")
+    print(f"CamStart ({bot.cfg['name']}, {bot.log['model']}, Ollama {bot.log['ollama_version']}). "
+          "Type /reset for a new session, /quit to exit.")
     print(f"Session: {bot.session_id}\n")
 
     while True:
