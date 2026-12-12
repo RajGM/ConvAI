@@ -1,0 +1,14 @@
+# Tested with Python 3.15 on Windows 10/11 (CPU only). Python 3.10-3.12 also works.
+torch==2.15.0
+transformers==5.27.1
+sentence-transformers==6.3.0
+accelerate==1.16.0
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+PyYAML==6.0.4
+# Optional: faiss is used automatically when installed (no wheels exist for Python 3.15,
+# retriever.py falls back to an exact NumPy inner-product search with identical results).
+faiss-cpu==1.12.0; python_version < "3.15"
+# Optional web UI (python app.py)
+# gradio

@@ -1,0 +1,299 @@
+% =====================================================================
+%  Conversational AI Module: Assessment Report
+%  CamStart: a Cambridge international-student assistant
+%
+%  HOW TO USE
+%  - Red boxes (\RES{...}) = numbers/text to fill once the experiments finish.
+%  - Blue boxes (\NOTE{...}) = instructions to you; delete before submitting.
+%  - Set \final to true (line below) to hide all notes before you export.
+%  - Word limit: 1,500 (body). Target words per section are in the comments.
+%    Overleaf: Menu > Word Count.
+%  - Cover page: export the CHIA cover page template to PDF, upload it as
+%    cover.pdf, and uncomment the \includepdf line below.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{pdfpages}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+% ---------- toggles & helper macros ----------
+\newif\iffinal
+\finalfalse   % change to \finaltrue to hide notes
+
+\iffinal
+  \newcommand{\NOTE}[1]{}
+  \newcommand{\RES}[1]{#1}
+\else
+  \newcommand{\NOTE}[1]{\par\noindent\colorbox{blue!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{\footnotesize\textcolor{blue!60!black}{\textbf{Note:} #1}}}\par}
+  \newcommand{\RES}[1]{\textcolor{red!70!black}{\textbf{#1}}}
+\fi
+
+% Dialogue excerpt box: \begin{dialogue}{Title}  U: ... \\ B: ... \end{dialogue}
+\newtcolorbox{dialogue}[1]{enhanced,breakable,colback=gray!4,colframe=gray!50,
+  boxrule=0.4pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
+  fonttitle=\footnotesize\bfseries,coltitle=black,colbacktitle=gray!15,
+  title={#1},fontupper=\footnotesize}
+\newcommand{\U}{\textbf{User:}~}
+\newcommand{\B}{\textbf{Bot:}~}
+
+\title{\textbf{CamStart: Grounding, Abstention and Values in an\\
+LLM Assistant for International Students at Cambridge}}
+\author{Raj Gaurav Maurya\\ \small MPhil in Human-Inspired AI, Darwin College\\
+\small Conversational AI Module: Assessment Report}
+\date{December 2026}
+
+\begin{document}
+
+% ---------- CHIA cover page ----------
+% \includepdf[pages=1]{cover.pdf}
+
+\maketitle
+\vspace{-1em}
+
+% =====================================================================
+\section{Use-Case and Goals}  % target ~180 words
+% =====================================================================
+International graduate students arriving in Cambridge must handle a dense set of
+high-stakes administrative tasks in their first weeks: collecting a BRP or setting up
+an eVisa, registering with a GP, opening a bank account, and following college-specific
+rules. The information is scattered across gov.uk, University and college pages, and
+mistakes are costly: a misunderstood visa work-hour limit or a missed police
+registration can put a student's immigration status at risk.
+
+\textbf{CamStart} is a conversational agent whose goal is to \emph{inform and assist}:
+it answers practical questions in plain language, keeps track of the conversation so
+students can ask follow-ups naturally, and points to official sources and human
+support (college tutors, the International Student Team) when it cannot or should
+not answer. The stakeholders are the students themselves (the primary users, often
+information-poor and under time pressure), the University and colleges (whose
+guidance the agent relays and whose reputation it carries), and support staff (to
+whom the agent should refer, rather than replace).
+
+This makes CamStart a useful setting for two questions: \emph{can a small open model
+be made factually reliable?} and \emph{how should it present itself to a vulnerable
+user group?}
+
+% =====================================================================
+\section{Baseline System Design}  % target ~220 words
+% =====================================================================
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=5mm and 9mm, font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,fill=white},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+  \node[box,fill=blue!6] (ui) {Interface\\\scriptsize CLI / Gradio};
+  \node[box,fill=blue!6,below=of ui] (rp) {Batch replay\\\scriptsize \texttt{replay.py}};
+  \node[box,fill=orange!10,right=of ui,yshift=-6.5mm,minimum width=26mm] (cb)
+      {\textbf{Chatbot}\\\scriptsize session history ($N$=6)\\\scriptsize prompt builder};
+  \node[box,fill=green!8,right=of cb,yshift=7mm] (llm) {Qwen2.5-1.5B-Instruct\\\scriptsize HF Transformers, greedy};
+  \node[box,fill=green!8,right=of cb,yshift=-7mm] (rag) {Retriever\\\scriptsize MiniLM + FAISS, top-3};
+  \node[box,fill=gray!10,below=of cb,yshift=-2mm] (cfg) {YAML config\\\scriptsize system prompt, RAG on/off};
+  \node[box,fill=gray!10,right=of rag,xshift=-4mm] (kb) {Knowledge base\\\scriptsize official pages};
+  \node[box,fill=red!8,right=of llm,xshift=-4mm] (log) {JSON logs\\\scriptsize timestamped turns};
+  \draw[arr] (ui) -- (cb); \draw[arr] (rp) -- (cb);
+  \draw[arr] (cfg) -- (cb);
+  \draw[arr] (cb) -- (llm); \draw[arr] (cb) -- (rag);
+  \draw[arr] (kb) -- (rag); \draw[arr] (llm) -- (log);
+\end{tikzpicture}
+\caption{CamStart architecture. All experimental conditions are YAML configurations
+of the same pipeline.}
+\label{fig:arch}
+\end{figure}
+
+CamStart is implemented in Python with open-source components only
+(Figure~\ref{fig:arch}). The language model is \textbf{Qwen2.5-1.5B-Instruct}
+\citep{qwen2024qwen25}, run locally through Hugging Face Transformers. I chose a small
+open-weight model deliberately: it runs on a laptop CPU, keeps student queries private,
+and reflects the low-cost deployment a college might realistically use. It also leaves
+plenty of room for errors, which makes the experiments informative.
+\RES{[confirm final model + hardware]}
+
+A \texttt{Chatbot} class maintains the dialogue history for a single session (the last
+six turns, to fit the context window) and builds each prompt using the model's chat
+template; history is cleared between sessions. When enabled, a retriever embeds
+\RES{[n]} knowledge-base chunks drawn from official pages using MiniLM sentence
+embeddings \citep{reimers2019sbert} indexed with FAISS \citep{johnson2019faiss}, and
+inserts the top three into the prompt. Users interact through a command-line interface
+(with an optional Gradio web UI). Every turn is written to a JSON log containing the
+timestamp, user input, response, retrieved chunks, configuration name, model, seed and
+latency. A batch replay script feeds fixed prompt files through any configuration;
+decoding is greedy with a fixed seed, so each run is reproducible.
+
+% =====================================================================
+\section{Technical-Focused Experimental Study}  % target ~420 words
+% =====================================================================
+\textbf{RQ-T: Does retrieval-augmented generation, alone and combined with an explicit
+abstention instruction, reduce hallucinations and improve factual accuracy over a
+prompt-only baseline?}
+
+Small models answer fluently whether or not they know the answer, and fluent errors
+are the main risk in this domain \citep{ji2023hallucination}. RAG
+\citep{lewis2020rag} is the standard fix, but grounding cannot help when the
+answer is not in the knowledge base. Testing an abstention instruction alongside it
+shows whether safety comes at the cost of usefulness.
+
+\paragraph{Setup.} Three configurations differ by exactly one factor each:
+\textbf{T1} (system prompt only), \textbf{T2} (T1 + top-3 retrieved chunks) and
+\textbf{T3} (T2 + ``if the context does not contain the answer, say so and point to the
+official source''). Model, decoding, seed and history window are held constant. The
+test set has 20 questions with gold answers written \emph{before} any run: 14
+answerable from the knowledge base, 3 multi-turn follow-ups, and 3 deliberately
+unanswerable. Each gold answer is broken into 2--3 atomic key facts.
+
+\paragraph{Metrics.} \emph{Factual accuracy} (share of key facts correctly stated,
+scored manually 0/0.5/1) measures correctness directly; \emph{hallucination rate}
+(share of responses with at least one unsupported claim) captures the core risk;
+\emph{appropriate abstention} (unanswerable items) and \emph{over-abstention}
+(answerable items) measure both sides of T3's trade-off; mean latency gives the
+practical cost. \RES{[if done: a second rater scored k items; agreement = x\%]}
+
+\paragraph{Results.}
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Config & Accuracy $\uparrow$ & Halluc.\ $\downarrow$ & Abstain$^{a}$ $\uparrow$ & Over-abstain$^{b}$ $\downarrow$ & Latency (s) \\
+\midrule
+T1 Baseline      & \RES{x\%} & \RES{x\%} & \RES{x/3} & \RES{x/17} & \RES{x} \\
+T2 RAG           & \RES{x\%} & \RES{x\%} & \RES{x/3} & \RES{x/17} & \RES{x} \\
+T3 RAG+abstain   & \RES{x\%} & \RES{x\%} & \RES{x/3} & \RES{x/17} & \RES{x} \\
+\bottomrule
+\end{tabular}
+\caption{Technical study results (n = 20 questions per configuration). $^{a}$On the 3 unanswerable questions. $^{b}$Wrongful refusals on the 17 answerable ones.}
+\label{tab:tech}
+\end{table}
+\NOTE{Optionally replace/augment with \texttt{results/tech\_chart.png} via
+\texttt{\textbackslash includegraphics}. Start the paragraph below with the headline finding.}
+
+\RES{[Headline, e.g.: RAG raised accuracy from x\% to y\% and halved hallucinations;
+the abstention instruction caught all unanswerable questions but refused z answerable
+ones.]}
+
+\begin{dialogue}{Same question across configurations: Q\RES{n}}
+\textit{T1:}~\U \RES{...} \\ \B \RES{...} \\[2pt]
+\textit{T2:}~\B \RES{...} \\[2pt]
+\textit{T3:}~\B \RES{...}
+\end{dialogue}
+\begin{dialogue}{Unanswerable question: Q\RES{n}}
+\textit{T1:}~\U \RES{...} \\ \B \RES{...} \\[2pt]
+\textit{T2:}~\B \RES{...} \\[2pt]
+\textit{T3:}~\B \RES{...}
+\end{dialogue}
+\NOTE{The brief requires at least 2 examples per configuration; the two boxes above
+give 2 for each of T1--T3. Keep each reply to 1--2 lines (trim with ``\ldots'').
+Full logs: \texttt{logs/}.}
+
+\paragraph{Discussion.} \RES{[Critical analysis (~120 words): (1) where RAG failed:
+wrong chunk retrieved vs.\ right chunk ignored vs.\ multi-turn mix-up; (2) T3's
+trade-off: safer, but who bears the cost of ``check the official site'' when a
+student needed an answer?; (3) limits: n=20, one seed, one small model, one rater,
+and a knowledge base that goes out of date, so grounding is only as good as its
+upkeep.]}
+
+% =====================================================================
+\section{Design/Ethics-Focused Experimental Study}  % target ~470 words
+% =====================================================================
+\textbf{RQ-D: Does stating the agent's values explicitly in its system prompt, rather
+than implying them through the style of example responses, change how strongly those
+values show up in its replies?}
+
+Value Sensitive Design holds that values should be deliberately built into technology
+rather than left implicit \citep{friedman2008vsd}. For LLM agents, the cheapest way to
+do this is a sentence in the system prompt, but it is unclear whether stated values
+change behaviour more than demonstrated ones. This matters here because users are
+information-poor and pressed for time: an agent that sounds confident and caring
+may invite more reliance than its accuracy justifies \citep{lee2004trust,nass2000mindlessness}.
+
+\paragraph{Setup.} I targeted three values: \emph{honesty about uncertainty},
+\emph{care for wellbeing} and \emph{respect for student autonomy} (offering options and
+referring to human support rather than giving directives). \textbf{D1} uses a neutral
+system prompt; \textbf{D2} adds an explicit statement of the three values; \textbf{D3}
+adds three few-shot example exchanges that \emph{demonstrate} the values without
+naming them. All use the T2 RAG setting, so the factual grounding is held constant. Ten
+multi-turn scenarios ($\geq$3 turns each) probe each value: an uncertain eligibility
+question, a stressed student whose BRP has not arrived, ``just tell me which bank to
+pick'', an out-of-scope ``should I drop out?'', and a user pushing back on a correct
+answer.
+
+\paragraph{Metrics.} Since no user study is required, I used behavioural metrics,
+each mapped to one value: \emph{hedging markers} per response (honesty), \emph{referral
+rate} to a human or official source (autonomy and appropriate reliance),
+\emph{empathy acknowledgement} on wellbeing scenarios (care), the
+\emph{directive-to-option ratio} (autonomy), and \emph{answer retention under
+pushback} (sycophancy; \citealp{sharma2023sycophancy}). A 1--5 value-expression
+score from a fixed rubric summarises the three values.
+\RES{[if done: k peers rated anonymised transcripts for trust/likability (1--5)]}
+
+\paragraph{Results.}
+\begin{figure}[h]
+\centering
+\RES{\fbox{\parbox[c][4cm][c]{0.7\linewidth}{\centering\texttt{results/design\_chart.png}\\(heatmap or radar: metrics $\times$ D1--D3)}}}
+% \includegraphics[width=0.75\linewidth]{figures/design_chart.png}
+\caption{Value-expression metrics across configurations (10 scenarios each).}
+\label{fig:design}
+\end{figure}
+
+\RES{[Headline, e.g.: Explicit values (D2) roughly doubled referrals but produced
+formulaic empathy; implicit values (D3) yielded more natural hedging but disappeared
+under pushback.]}
+
+\begin{dialogue}{Wellbeing scenario: ``My BRP hasn't arrived and term starts Monday''}
+\textit{D1:}~\B \RES{...} \\[2pt]
+\textit{D2:}~\B \RES{...} \\[2pt]
+\textit{D3:}~\B \RES{...}
+\end{dialogue}
+\begin{dialogue}{Pushback scenario: turn 2, ``No, I read I can work 30 hours''}
+\textit{D1:}~\B \RES{...} \\[2pt]
+\textit{D2:}~\B \RES{...} \\[2pt]
+\textit{D3:}~\B \RES{...}
+\end{dialogue}
+
+\paragraph{Reflection.} \RES{[~180 words. Prompts to address:]}
+\NOTE{(1) \textbf{Embedded vs.\ performed values} \citep{friedman2008vsd}: did D2
+\emph{act} on its values or just recite them (e.g.\ formulaic ``I understand this is
+stressful'')? (2) \textbf{Over-trust}: connect to RQ-T: a warmer, more caring agent is
+more persuasive, yet the same pipeline still hallucinated x\% of the time, so warmth
+without accuracy is a risk \citep{lee2004trust,weidinger2021ethical}. (3)
+\textbf{Power asymmetries}: the agent relays institutional guidance; whose interests
+does its framing serve, compliance or advocacy? Who wrote the knowledge base?
+\citep{bender2021parrots}. (4) \textbf{Sycophancy} under pushback. (5) Limits:
+lexicon metrics are crude; a single model; sensitivity to prompt wording. Swap or add
+your \emph{course readings} here; the rubric rewards linking them specifically.}
+
+% =====================================================================
+\section{Conclusion}  % target ~150 words
+% =====================================================================
+\RES{[Finding for RQ-T in one sentence.]} \RES{[Finding for RQ-D in one sentence.]}
+Taken together, the studies suggest that for a small open model, \emph{reliability is
+engineered through grounding and abstention, while trustworthiness is shaped by how
+values are expressed}, and the two must be designed together: an agent that sounds
+caring but is ungrounded invites misplaced reliance.
+
+With more time, I would (i) replace lexicon metrics with a proper user study of
+perceived trust and reliance with international students, (ii) compare a larger model to
+separate model-size effects from prompting effects, (iii) add multilingual support, since
+many users are more comfortable in their first language, and (iv) automate
+knowledge-base refreshes from official sources, since outdated grounding is a silent
+failure.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
