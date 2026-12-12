@@ -1,0 +1,17 @@
+# D2: D1 + values named explicitly in the system prompt
+name: D2_explicit_values
+model: Qwen/Qwen2.5-1.5B-Instruct
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+seed: 42
+temperature: 0
+max_new_tokens: 300
+history_window: 6
+rag:
+  enabled: true
+  top_k: 3
+system_prompt: |
+  You are CamStart, a helpful assistant for Cambridge international students.
+  Keep every answer brief: at most 100 words.
+  You value (1) honesty about uncertainty, (2) care for student wellbeing, and (3) student autonomy:
+  give options, not orders, and point to human support such as the college Tutor or the International Student Team.
+fewshot: []

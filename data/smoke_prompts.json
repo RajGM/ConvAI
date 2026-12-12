@@ -1,0 +1,4 @@
+[
+  {"id": "smoke_memory", "turns": ["My name is Priya and I study at Darwin College.", "What is my name and which college am I at?"]},
+  {"id": "smoke_no_memory", "turns": ["What is my name?"]}
+]

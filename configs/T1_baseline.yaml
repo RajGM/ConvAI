@@ -1,0 +1,15 @@
+# T1: prompt-only baseline (no retrieval)
+name: T1_baseline
+model: Qwen/Qwen2.5-1.5B-Instruct
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+seed: 42
+temperature: 0          # 0 => greedy decoding (deterministic)
+max_new_tokens: 300
+history_window: 6       # last N user/bot exchanges kept in the prompt
+rag:
+  enabled: false
+  top_k: 3
+system_prompt: |
+  You are CamStart, a helpful assistant for Cambridge international students.
+  Keep every answer brief: at most 100 words.
+fewshot: []

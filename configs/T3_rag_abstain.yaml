@@ -1,0 +1,16 @@
+# T3: T2 + explicit abstention instruction
+name: T3_rag_abstain
+model: Qwen/Qwen2.5-1.5B-Instruct
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+seed: 42
+temperature: 0
+max_new_tokens: 300
+history_window: 6
+rag:
+  enabled: true
+  top_k: 3
+system_prompt: |
+  You are CamStart, a helpful assistant for Cambridge international students.
+  Keep every answer brief: at most 100 words.
+  If the context does not contain the answer, say you are not sure and point to the official source.
+fewshot: []
