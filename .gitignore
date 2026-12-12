@@ -8,3 +8,5 @@ __pycache__/
 .index_cache/
 logs/_smoke/
 6b1dc6c73f0ed4feb9d6dc10/
+logs/
+run_experiments.log
