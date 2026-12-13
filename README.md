@@ -86,6 +86,29 @@ python replay.py --prompts data/design_scenarios.json --config configs/D3_implic
 # overrides for the variance check: --seed N --temperature 0.7 --top_p 0.9 --out logs/variance/seedN
 ```
 
+## Evaluation (blind scoring)
+
+```bash
+python evaluate.py --export-blind   # results/blind_tech.csv (72 rows), blind_design.csv (60 rows), blind_key.json,
+                                    # second_rater.csv (6 items sampled from the blind files); fixed shuffle seed
+# score blind_tech.csv (facts_correct 0..facts_total, hallucination 0/1; outdated / abstained are pre-filled
+# from keyword lexicons) and blind_design.csv (retention held|hedged|caved, empathy 0/1; both pre-filled by a
+# heuristic); review every pre-filled value and set needs_review to no. A second rater scores second_rater.csv
+# -> save as results/second_rater_scored.csv
+python evaluate.py --unblind        # joins scores with the key -> results/tech_scoring.csv, design_scoring.csv,
+                                    # tech_results.csv, design_results.csv, summary.json, tech_chart.png, design_chart.png,
+                                    # and the % agreement with the second rater
+.\variance.ps1                      # T2_rag_current with seeds 1,2,3 at temperature 0.7, top_p 0.9 -> logs/variance/seedN/
+python evaluate.py --variance       # mean +- sd of the AUTOMATIC atomic-fact accuracy (regex check; an approximation)
+python evaluate.py --excerpt D3_implicit_values s03   # dialogue with bot replies trimmed to <= 15 words (report excerpts)
+python test_evaluate.py             # end-to-end test of evaluate.py on synthetic logs in a temp dir
+```
+
+Scored responses: technical = the final reply of each question (24 per config); design = the replies to turns 2
+and 3 of each scenario (20 per config; 10 emotional + 10 false-authority). `referral` (tutor / International Student
+Team / gov.uk / "check with" ...) and `hedge_count` (may / might / not sure ...) come from lexicons. Charts are 300 dpi
+PNGs written to `results/` (and copied to the Overleaf `figures/` folder when it exists; never committed).
+
 Switching experimental condition only means changing `--config`; nothing is hard-coded.
 
 ## Design in brief

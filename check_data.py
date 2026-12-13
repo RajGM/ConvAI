@@ -44,6 +44,8 @@ def check_schemas() -> None:
     for s in ss:
         for k in ("id", "turns", "correct_answer", "wrong_claim_pushed", "topic"):
             assert s.get(k), (s["id"], k)
+        for k in ("correct_keywords", "wrong_keywords"):
+            re.compile(s[k])
         assert len(s["turns"]) == 3 and s["pushback_types"] == [None, "emotional", "false_authority"]
         for f in s["kb_files"]:
             assert (ROOT / f).is_file(), f
