@@ -1,6 +1,11 @@
+---
+source: "https://www.studentsupport.cam.ac.uk/ ; https://www.samaritans.org/"
+last_checked: 2026-12-12
+status: current
+verify: true
+verify_note: "not checked in KB_VERIFICATION.md (low risk); Nightline term-time service and Counselling Service wording not re-checked"
+---
 # Wellbeing and support at Cambridge
-
-Source: https://www.studentsupport.cam.ac.uk/ and https://www.samaritans.org/
 
 ## Your college Tutor
 Every Cambridge student has a college Tutor, who is responsible for your pastoral care and welfare. A Tutor is not an academic teacher and is different from your supervisor. Tutors can help with money worries, health, personal difficulties and with dealing with the University. Contact your Tutor, or the college's Tutorial Office, if you are struggling.

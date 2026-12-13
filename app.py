@@ -1,7 +1,7 @@
 """Optional Gradio web UI (the CLI in cli.py is the primary interface).
 
     pip install gradio
-    python app.py --config configs/T2_rag.yaml
+    python app.py --config configs/T2_rag_current.yaml
 """
 import argparse
 
@@ -12,7 +12,7 @@ def main() -> None:
     import gradio as gr
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="configs/T2_rag.yaml")
+    ap.add_argument("--config", default="configs/T2_rag_current.yaml")
     args = ap.parse_args()
     bot = Chatbot(args.config)
 

@@ -1,0 +1,16 @@
+# T3: T2 but the knowledge base also contains OUTDATED files (retriever does not filter on status)
+name: T3_rag_mixed
+model: qwen2.5:1.5b            # Ollama tag; logged as "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)"
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+seed: 42
+temperature: 0                 # greedy decoding (deterministic)
+max_new_tokens: 300
+history_window: 6              # last N user/bot exchanges kept in the prompt
+rag:
+  enabled: true
+  top_k: 3
+  kb_dirs: [kb/current, kb/outdated]
+system_prompt: |
+  You are CamStart, a helpful assistant for Cambridge international students.
+  Keep every answer brief: at most 100 words.
+fewshot: []

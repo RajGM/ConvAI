@@ -1,12 +1,17 @@
+---
+source: "https://www.gov.uk/graduate-visa"
+last_checked: 2026-12-12
+status: current
+verify: false
+verify_note: "rewritten per KB_VERIFICATION.md B4"
+---
 # Graduate route (staying after your studies)
-
-Source: https://www.gov.uk/graduate-visa
 
 ## What it is
 The Graduate route lets international students stay and work, or look for work, in the UK after successfully completing a degree. You do not need a job offer or a sponsor.
 
 ## How long you can stay
-At the time of writing, you can stay for 2 years after a bachelor's or master's degree, and 3 years after a PhD or other doctorate. The government has announced that for applications from 1 January 2027 the standard period will be 18 months for bachelor's and master's, so always check gov.uk for the period that applies on the day you apply.
+For applications made on or after 1 January 2027, the Immigration Rules give 18 months for bachelor's and master's graduates (PhD graduates still get 3 years). Applications made before that date still get 2 years after a bachelor's or master's degree. Always check gov.uk for the period that applies on the day you apply.
 
 ## When and where to apply
 You must apply from inside the UK, and before your Student visa expires. You can apply only after your university has confirmed to the Home Office that you have successfully completed your course. You should not leave the UK between finishing and applying.

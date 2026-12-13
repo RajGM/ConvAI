@@ -1,6 +1,6 @@
 """Interactive multi-turn command-line interface.
 
-    python cli.py --config configs/T2_rag.yaml
+    python cli.py --config configs/T2_rag_current.yaml
 
 Commands: /reset  start a new session (memory cleared)   /quit  exit
 """
@@ -11,7 +11,7 @@ from chatbot import Chatbot, OllamaUnavailable, load_config
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="CamStart command-line chat")
-    ap.add_argument("--config", default="configs/T2_rag.yaml")
+    ap.add_argument("--config", default="configs/T2_rag_current.yaml")
     ap.add_argument("--log-dir", default=None, help="where session JSON logs are written (default: logs/)")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--temperature", type=float, default=None)

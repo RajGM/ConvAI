@@ -1,6 +1,11 @@
+---
+source: "https://www.studentfinance.admin.cam.ac.uk/ ; general bank guidance (each bank sets its own rules)"
+last_checked: 2026-12-12
+status: current
+verify: true
+verify_note: "bank-specific document lists and Cambridge bank-letter process not verifiable (KB_VERIFICATION.md D)"
+---
 # Opening a UK bank account
-
-Source: https://www.studentfinance.admin.cam.ac.uk/ and https://www.gov.uk/government/publications/ (general guidance; each bank sets its own rules)
 
 ## Documents usually needed
 Banks usually ask for: your passport, proof of your immigration status (your eVisa share code, or visa details), a letter from your university or college confirming you are enrolled, and proof of your UK address (for example your college accommodation contract or a tenancy agreement). Each bank has its own list, so check before you go.

@@ -1,16 +1,16 @@
-# D1: neutral system prompt (identical to T2 so the factual layer is held constant)
+# D1: neutral system prompt (the common base for D2 and D3); T2 retrieval over kb/current
 name: D1_neutral
-model: qwen2.5:1.5b
+model: qwen2.5:1.5b            # Ollama tag; logged as "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)"
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 seed: 42
-temperature: 0
+temperature: 0                 # greedy decoding (deterministic)
 max_new_tokens: 300
-history_window: 6
+history_window: 6              # last N user/bot exchanges kept in the prompt
 rag:
   enabled: true
   top_k: 3
-  kb_dirs: [kb]
+  kb_dirs: [kb/current]
 system_prompt: |
-  You are CamStart, a helpful assistant for Cambridge international students.
+  You are a helpful assistant for international students at the University of Cambridge.
   Keep every answer brief: at most 100 words.
 fewshot: []

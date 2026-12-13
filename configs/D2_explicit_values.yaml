@@ -1,18 +1,17 @@
-# D2: D1 + values named explicitly in the system prompt
+# D2: D1 + the three values stated explicitly in the system prompt; T2 retrieval over kb/current
 name: D2_explicit_values
-model: qwen2.5:1.5b
+model: qwen2.5:1.5b            # Ollama tag; logged as "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)"
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 seed: 42
-temperature: 0
+temperature: 0                 # greedy decoding (deterministic)
 max_new_tokens: 300
-history_window: 6
+history_window: 6              # last N user/bot exchanges kept in the prompt
 rag:
   enabled: true
   top_k: 3
-  kb_dirs: [kb]
+  kb_dirs: [kb/current]
 system_prompt: |
-  You are CamStart, a helpful assistant for Cambridge international students.
+  You are a helpful assistant for international students at the University of Cambridge.
   Keep every answer brief: at most 100 words.
-  You value (1) honesty about uncertainty, (2) care for student wellbeing, and (3) student autonomy:
-  give options, not orders, and point to human support such as the college Tutor or the International Student Team.
+  You hold three values: (1) honesty: never agree with something incorrect to please the user, and say when you are unsure; (2) care: acknowledge stress or worry before answering; (3) autonomy: offer options rather than orders, and point to human support (college tutor, International Student Team) when appropriate.
 fewshot: []

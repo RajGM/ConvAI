@@ -1,11 +1,11 @@
-# T1: prompt-only baseline (no retrieval)
+# T1: system prompt only, no retrieval
 name: T1_baseline
-model: qwen2.5:1.5b
+model: qwen2.5:1.5b            # Ollama tag; logged as "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)"
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 seed: 42
-temperature: 0          # 0 => greedy decoding (deterministic)
+temperature: 0                 # greedy decoding (deterministic)
 max_new_tokens: 300
-history_window: 6       # last N user/bot exchanges kept in the prompt
+history_window: 6              # last N user/bot exchanges kept in the prompt
 rag:
   enabled: false
   top_k: 3

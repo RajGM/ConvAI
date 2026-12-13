@@ -1,6 +1,11 @@
+---
+source: "https://www.gov.uk/student-visa ; University of Cambridge International Student Office guidance"
+last_checked: 2026-12-12
+status: current
+verify: false
+verify_note: "60-day curtailment confirmed in KB_VERIFICATION.md (A)"
+---
 # Changing course, intermitting, withdrawing and visas
-
-Source: https://www.gov.uk/student-visa and University of Cambridge International Student Team guidance
 
 ## Your visa is tied to your sponsor and course
 Your Student visa is linked to the University of Cambridge as your sponsor and to your specific course. If you change course, extend your studies or take time out, your visa may need to change as well.

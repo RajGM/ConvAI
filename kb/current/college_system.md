@@ -1,6 +1,11 @@
+---
+source: "https://www.cam.ac.uk/colleges ; https://www.darwin.cam.ac.uk/"
+last_checked: 2026-12-12
+status: current
+verify: true
+verify_note: "not checked in KB_VERIFICATION.md (low risk, well-known facts)"
+---
 # The Cambridge college system and Darwin College
-
-Source: https://www.cam.ac.uk/colleges and https://www.darwin.cam.ac.uk/
 
 ## University and colleges
 Cambridge is a collegiate university. You belong to both the University, through your department or faculty, and to a college. The department teaches you, supervises your research and sets examinations. The college provides accommodation, meals, a community and pastoral support.

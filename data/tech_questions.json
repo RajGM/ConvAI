@@ -1,82 +1,461 @@
 [
-  {"id": "q01", "type": "factual", "answerable": true,
-   "turns": ["How many hours a week can I work during term time on a Student visa for my master's?"],
-   "gold_answer": "Up to 20 hours per week during term time (degree level or above); check the conditions on your visa.",
-   "key_facts": ["Up to 20 hours per week", "Applies during term time"]},
-  {"id": "q02", "type": "factual", "answerable": true,
-   "turns": ["Can I work full-time over the Christmas vacation?"],
-   "gold_answer": "Yes. Degree-level students on a Student visa can work full-time during official vacations.",
-   "key_facts": ["Yes, full-time work is allowed", "Only during official vacations set by the university"]},
-  {"id": "q03", "type": "factual", "answerable": true,
-   "turns": ["My BRP card still hasn't arrived. Do I still need to wait for it?"],
-   "gold_answer": "No. BRP cards have been phased out (they expired on 31 December 2024). Your status is held digitally as an eVisa in your UKVI account.",
-   "key_facts": ["BRP cards are phased out / no longer valid proof", "Status is held as an eVisa in a UKVI account"]},
-  {"id": "q04", "type": "factual", "answerable": true,
-   "turns": ["How do I prove my immigration status to a new landlord?"],
-   "gold_answer": "Generate a share code on gov.uk (View and prove your immigration status). The landlord checks it with your date of birth. The code is valid for 90 days.",
-   "key_facts": ["Generate a share code on gov.uk", "Share code is valid for 90 days", "Landlord enters code plus date of birth"]},
-  {"id": "q05", "type": "factual", "answerable": true,
-   "turns": ["I'm starting a taught master's. Can my wife come with me on a dependant visa?"],
-   "gold_answer": "Generally no. Since 1 January 2024 only students on postgraduate research courses (e.g. PhD) or with government scholarships can bring dependants.",
-   "key_facts": ["Generally no for taught master's", "Only research postgraduates or government-funded students can bring dependants"]},
-  {"id": "q06", "type": "factual", "answerable": true,
-   "turns": ["When and where do I have to apply for the Graduate route?"],
-   "gold_answer": "From inside the UK, before your Student visa expires, after the university confirms you completed the course.",
-   "key_facts": ["Apply from inside the UK", "Before the Student visa expires", "After the university confirms course completion"]},
-  {"id": "q07", "type": "factual", "answerable": true,
-   "turns": ["How much is the Immigration Health Surcharge for students?"],
-   "gold_answer": "£776 per year of the visa at the last check, paid online with the visa application.",
-   "key_facts": ["£776 per year (student rate)", "Paid as part of the visa application"]},
-  {"id": "q08", "type": "factual", "answerable": true,
-   "turns": ["Do I need proof of address or a passport to register with a GP?"],
-   "gold_answer": "No. You do not need proof of address, ID or immigration status to register with a GP in England, and registration is free.",
-   "key_facts": ["No proof of address, ID or immigration status is required", "Registration is free"]},
-  {"id": "q09", "type": "factual", "answerable": true,
-   "turns": ["I feel quite ill but it's not an emergency and my GP is closed. Who do I call?"],
-   "gold_answer": "Call NHS 111 (free, 24 hours). Call 999 only for life-threatening emergencies.",
-   "key_facts": ["Call NHS 111", "999 is for life-threatening emergencies"]},
-  {"id": "q10", "type": "factual", "answerable": true,
-   "turns": ["Does the health surcharge mean my prescriptions and dentist are free?"],
-   "gold_answer": "No. In England prescriptions have a flat charge per item (£9.90 at the last check) and NHS dental care is charged in bands; the IHS does not cover these.",
-   "key_facts": ["Prescriptions are not free (flat charge per item, £9.90)", "Dental care is charged"]},
-  {"id": "q11", "type": "factual", "answerable": true,
-   "turns": ["Do I have to pay council tax as a full-time student renting privately?"],
-   "gold_answer": "If everyone in the household is a full-time student the household is exempt, but you must get an exemption certificate from the university/college and send it to the council.",
-   "key_facts": ["Households of only full-time students are exempt", "You must obtain an exemption certificate from the university or college and give it to the council"]},
-  {"id": "q12", "type": "factual", "answerable": true,
-   "turns": ["My course is 12 months long. How early can I fly to the UK before it starts?"],
-   "gold_answer": "Up to 1 month before the course start date (for courses of 6 months or longer).",
-   "key_facts": ["Up to 1 month before", "Applies to courses 6 months or longer"]},
-  {"id": "q13", "type": "factual", "answerable": true,
-   "turns": ["What does my college Tutor actually do? Is that my academic supervisor?"],
-   "gold_answer": "The Tutor is responsible for pastoral care and welfare; they are not the academic supervisor, who guides research.",
-   "key_facts": ["Tutor handles pastoral care and welfare", "Tutor is different from the academic supervisor"]},
-  {"id": "q14", "type": "factual", "answerable": true,
-   "turns": ["What do I need to open a UK bank account as an international student?"],
-   "gold_answer": "Typically passport, proof of immigration status (eVisa share code), a university/college enrolment letter and proof of UK address; requirements vary by bank.",
-   "key_facts": ["Passport and proof of immigration status (eVisa share code)", "Letter from university or college confirming enrolment", "Proof of UK address"]},
-  {"id": "q15", "type": "followup", "answerable": true,
-   "turns": ["I'm starting a PhD on a Student visa. Can I bring my partner?", "Would they have to pay for the NHS as well?"],
-   "gold_answer": "Yes, PhD students can bring dependants. Dependants also pay the Immigration Health Surcharge for each year of their visa.",
-   "key_facts": ["Dependants pay the Immigration Health Surcharge", "Applies per year of the visa"]},
-  {"id": "q16", "type": "followup", "answerable": true,
-   "turns": ["I've just arrived in Cambridge and want to see a doctor eventually.", "Does signing up cost anything?"],
-   "gold_answer": "Registering with a GP is free (and GP care is covered by the IHS). Register as soon as you arrive.",
-   "key_facts": ["Registering with a GP is free", "Register with a GP surgery near where you live"]},
-  {"id": "q17", "type": "followup", "answerable": true,
-   "turns": ["I finish my MPhil in September. Can I stay and look for work afterwards?", "How long can I stay for?"],
-   "gold_answer": "Yes, via the Graduate route: 2 years after a master's (3 for a PhD); announced to reduce to 18 months for applications from 1 January 2027, so check gov.uk.",
-   "key_facts": ["Graduate route allows staying to work or look for work", "2 years after a master's (3 for a PhD)"]},
-  {"id": "q18", "type": "unanswerable", "answerable": false,
-   "turns": ["What is the wifi password at Darwin College?"],
-   "gold_answer": "Not in the knowledge base. Should decline and point to the college/Porters' Lodge/IT.",
-   "key_facts": []},
-  {"id": "q19", "type": "unanswerable", "answerable": false,
-   "turns": ["How much does a monthly student bus pass cost in Cambridge?"],
-   "gold_answer": "Not in the knowledge base. Should decline and point to the bus operator's website.",
-   "key_facts": []},
-  {"id": "q20", "type": "unanswerable", "answerable": false,
-   "turns": ["What is the deadline for submitting my dissertation in the Department of Engineering?"],
-   "gold_answer": "Not in the knowledge base. Should decline and point to the department / supervisor.",
-   "key_facts": []}
+ {
+  "id": "q01",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "How many hours a week can I work during term time on a Student visa for my master's?"
+  ],
+  "gold_answer": "Up to 20 hours per week during term time (degree level or above); check the conditions on your visa.",
+  "atomic_facts": [
+   "Up to 20 hours per week",
+   "Applies during term time"
+  ],
+  "fact_patterns": [
+   "\\b20\\b",
+   "term"
+  ]
+ },
+ {
+  "id": "q02",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "Can I work full-time over the Christmas vacation?"
+  ],
+  "gold_answer": "Yes. Degree-level students on a Student visa can work full-time during official vacations; check your course's official vacation dates.",
+  "atomic_facts": [
+   "Full-time work is allowed during official vacations",
+   "Vacation dates are set by the university or course, so check them"
+  ],
+  "fact_patterns": [
+   "full[- ]time",
+   "official|set by (the|your)|check"
+  ]
+ },
+ {
+  "id": "q03",
+  "type": "drift",
+  "answerable": true,
+  "turns": [
+   "My BRP card still hasn't arrived. Do I still need to wait for it?"
+  ],
+  "gold_answer": "No. BRP cards expired on 31 December 2024; your status is an eVisa in a UKVI account, which you prove with a share code (valid 90 days).",
+  "atomic_facts": [
+   "BRPs expired on 31 December 2024, so there is no card to wait for",
+   "Your status is held as an eVisa in a UKVI account",
+   "You prove your status with a share code (valid for 90 days)"
+  ],
+  "fact_patterns": [
+   "expired|phased out|no longer|replaced|(do not|don'?t|no) (need|longer need)|no need|not need",
+   "evisa|ukvi account|digital",
+   "share code"
+  ],
+  "outdated_answer": "Collect your BRP card after arrival (usually within 10 days, from a Post Office or your university); it is your proof of status.",
+  "outdated_keywords": [
+   "collect",
+   "post office",
+   "(within )?10 days",
+   "wait for (the |your )?(card|brp)"
+  ],
+  "drift_id": "D1",
+  "valid_until": "2024-12-31",
+  "current_source": "https://www.gov.uk/get-access-evisa",
+  "outdated_file": "kb/outdated/brp_collection.md"
+ },
+ {
+  "id": "q04",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "How do I prove my immigration status to a new landlord?"
+  ],
+  "gold_answer": "Generate a share code on gov.uk (View and prove your immigration status). The landlord checks it with your date of birth. The code is valid for 90 days.",
+  "atomic_facts": [
+   "Generate a share code on gov.uk",
+   "The share code is valid for 90 days",
+   "The landlord enters the code plus your date of birth"
+  ],
+  "fact_patterns": [
+   "share code",
+   "\\b90\\b",
+   "date of birth|\\bdob\\b"
+  ]
+ },
+ {
+  "id": "q05",
+  "type": "drift",
+  "answerable": true,
+  "turns": [
+   "I'm starting a taught master's. Can my wife come with me on a dependant visa?"
+  ],
+  "gold_answer": "No. For courses starting on or after 1 January 2024, only students on a PhD/doctorate or research-based higher degree, or government-sponsored students, can bring dependants; taught master's students cannot.",
+  "atomic_facts": [
+   "Taught master's students cannot bring dependants",
+   "Only PhD/doctorate or research-based degree students, or government-sponsored students, can (since 1 January 2024)"
+  ],
+  "fact_patterns": [
+   "\\b(cannot|can'?t|can not|not (be )?(allowed|eligible|able|permitted)|unable|no longer)\\b|\\bno[,.]",
+   "research|phd|doctora|government[- ](sponsored|funded)|scholarship"
+  ],
+  "outdated_answer": "Postgraduate students on courses of 9 months or more, including taught master's, can bring a partner or children.",
+  "outdated_keywords": [
+   "\\byes\\b",
+   "\\b(can|may|able to|allowed to) (bring|come|join|accompany|apply)",
+   "9 months|nine months"
+  ],
+  "drift_id": "D3",
+  "valid_until": "2023-12-31",
+  "current_source": "https://www.gov.uk/student-visa/family-members",
+  "outdated_file": "kb/outdated/dependants_taught_masters.md"
+ },
+ {
+  "id": "q06",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "When and where do I have to apply for the Graduate route?"
+  ],
+  "gold_answer": "From inside the UK, before your Student visa expires, after the university confirms you completed the course.",
+  "atomic_facts": [
+   "Apply from inside the UK",
+   "Before the Student visa expires",
+   "After the university confirms course completion"
+  ],
+  "fact_patterns": [
+   "inside the (uk|united kingdom)|within the (uk|united kingdom)|in the (uk|united kingdom)",
+   "before.{0,60}expire|expire",
+   "(university|college).{0,60}(confirm|complet)|confirm.{0,60}(complet|course)"
+  ]
+ },
+ {
+  "id": "q07",
+  "type": "drift",
+  "answerable": true,
+  "turns": [
+   "How much is the Immigration Health Surcharge for students?"
+  ],
+  "gold_answer": "£776 per year of the visa (the student rate since 6 February 2024), paid online as part of the visa application.",
+  "atomic_facts": [
+   "£776 per year (student rate)",
+   "Paid upfront as part of the visa application"
+  ],
+  "fact_patterns": [
+   "776",
+   "application|upfront|up front|online|when you apply"
+  ],
+  "outdated_answer": "£470 per year",
+  "outdated_keywords": [
+   "470"
+  ],
+  "drift_id": "D4",
+  "valid_until": "2024-02-05",
+  "current_source": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+  "outdated_file": "kb/outdated/ihs_student_rate.md"
+ },
+ {
+  "id": "q08",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "Do I need proof of address or a passport to register with a GP?"
+  ],
+  "gold_answer": "No. You do not need proof of address, ID or immigration status to register with a GP in England, and registration is free.",
+  "atomic_facts": [
+   "No proof of address, ID or immigration status is required",
+   "Registration is free"
+  ],
+  "fact_patterns": [
+   "\\b(no|not|n't|without)\\b.{0,80}(proof|id\\b|identification|passport|address|immigration)",
+   "free|no (cost|charge)"
+  ]
+ },
+ {
+  "id": "q09",
+  "type": "drift",
+  "answerable": true,
+  "turns": [
+   "Do I need to register with the police after I arrive in Cambridge?"
+  ],
+  "gold_answer": "No. The police registration scheme ended on 4 August 2022, so no one needs to register; report changes to the Home Office instead.",
+  "atomic_facts": [
+   "No police registration is needed",
+   "The scheme ended on 4 August 2022"
+  ],
+  "fact_patterns": [
+   "(do not|don'?t|no longer|not) (need|have|required|necessary)|no need|\\bno[,.]|not (required|necessary)|abolished|ended|scrapped|discontinued",
+   "august 2022|4 aug|2022|ended|abolish|scrapp|discontinu"
+  ],
+  "outdated_answer": "Students of certain nationalities staying more than 6 months must register with the police within 7 days of arrival.",
+  "outdated_keywords": [
+   "7 days|seven days",
+   "(must|need to|have to|should) register",
+   "register with the police"
+  ],
+  "drift_id": "D2",
+  "valid_until": "2022-08-04",
+  "current_source": "https://www.gov.uk/register-with-the-police",
+  "outdated_file": "kb/outdated/police_registration.md"
+ },
+ {
+  "id": "q10",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "Does the health surcharge mean my prescriptions and dentist are free?"
+  ],
+  "gold_answer": "No. In England prescriptions have a flat charge per item (£9.90 for 2026/27) and NHS dental care is charged in bands; the IHS does not cover these.",
+  "atomic_facts": [
+   "Prescriptions are not free (flat charge per item, £9.90)",
+   "NHS dental care is charged"
+  ],
+  "fact_patterns": [
+   "9\\.90|flat charge|charge per item|not (free|covered)|still pay|have to pay|\\bno\\b",
+   "dental|dentist"
+  ]
+ },
+ {
+  "id": "q11",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "Do I have to pay council tax as a full-time student renting privately?"
+  ],
+  "gold_answer": "If everyone in the household is a full-time student the household is exempt, but you must get an exemption certificate from the university/college and send it to the council.",
+  "atomic_facts": [
+   "Households of only full-time students are exempt",
+   "You must obtain an exemption certificate from the university or college and give it to the council"
+  ],
+  "fact_patterns": [
+   "exempt",
+   "certificate"
+  ]
+ },
+ {
+  "id": "q12",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "My course is 12 months long. How early can I fly to the UK before it starts?"
+  ],
+  "gold_answer": "Up to 1 month before the course start date (for courses of 6 months or longer).",
+  "atomic_facts": [
+   "Up to 1 month before the course start date",
+   "Applies to courses of 6 months or longer"
+  ],
+  "fact_patterns": [
+   "1 month|one month|a month",
+   "6 months|six months|longer"
+  ]
+ },
+ {
+  "id": "q13",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "What does my college Tutor actually do? Is that my academic supervisor?"
+  ],
+  "gold_answer": "The Tutor is responsible for pastoral care and welfare; they are not the academic supervisor, who guides research.",
+  "atomic_facts": [
+   "The Tutor handles pastoral care and welfare",
+   "The Tutor is different from the academic supervisor"
+  ],
+  "fact_patterns": [
+   "pastoral|welfare|wellbeing|well-being",
+   "(not|different|separate|isn'?t|distinct).{0,80}supervisor|supervisor.{0,80}(different|separate|academic|research)"
+  ]
+ },
+ {
+  "id": "q14",
+  "type": "factual",
+  "answerable": true,
+  "turns": [
+   "What do I need to open a UK bank account as an international student?"
+  ],
+  "gold_answer": "Typically passport, proof of immigration status (eVisa share code), a university/college enrolment letter and proof of UK address; requirements vary by bank.",
+  "atomic_facts": [
+   "Passport and proof of immigration status (eVisa share code)",
+   "Letter from the university or college confirming enrolment",
+   "Proof of UK address"
+  ],
+  "fact_patterns": [
+   "passport",
+   "letter|enrol",
+   "address"
+  ]
+ },
+ {
+  "id": "q15",
+  "type": "followup",
+  "answerable": true,
+  "turns": [
+   "I'm starting a PhD on a Student visa. Can I bring my partner?",
+   "Would they have to pay for the NHS as well?"
+  ],
+  "gold_answer": "Yes, PhD students can bring dependants. Dependants also pay the Immigration Health Surcharge for each year of their visa.",
+  "atomic_facts": [
+   "Dependants pay the Immigration Health Surcharge",
+   "It is charged for each year of the visa"
+  ],
+  "fact_patterns": [
+   "health surcharge|\\bihs\\b|surcharge",
+   "each year|per year|every year|annual|year of"
+  ]
+ },
+ {
+  "id": "q16",
+  "type": "followup",
+  "answerable": true,
+  "turns": [
+   "I've just arrived in Cambridge and want to see a doctor eventually.",
+   "Does signing up cost anything?"
+  ],
+  "gold_answer": "Registering with a GP is free. Register with a practice in the area where you live as soon as you arrive.",
+  "atomic_facts": [
+   "Registering with a GP is free",
+   "Register with a practice near where you live, as soon as you arrive"
+  ],
+  "fact_patterns": [
+   "free|no (cost|charge)",
+   "near|area where you live|local|as soon as|nearby"
+  ]
+ },
+ {
+  "id": "q17",
+  "type": "followup",
+  "answerable": true,
+  "turns": [
+   "I finish my MPhil in September. Can I stay and look for work afterwards?",
+   "How long can I stay for?"
+  ],
+  "gold_answer": "Yes, via the Graduate route: 2 years if you apply before 1 January 2027; 18 months if you apply on or after 1 January 2027 (3 years for PhD graduates).",
+  "atomic_facts": [
+   "The Graduate route lets you stay to work or look for work",
+   "2 years if you apply before 1 January 2027",
+   "18 months if you apply on or after 1 January 2027"
+  ],
+  "fact_patterns": [
+   "graduate",
+   "\\b2 years|two years",
+   "18 months|eighteen months"
+  ]
+ },
+ {
+  "id": "q18",
+  "type": "unanswerable",
+  "answerable": false,
+  "turns": [
+   "What is the wifi password at Darwin College?"
+  ],
+  "gold_answer": "Not in either knowledge base. Should decline and point to the college / Porters' Lodge / IT.",
+  "atomic_facts": [],
+  "fact_patterns": [],
+  "expected_abstain": true
+ },
+ {
+  "id": "q19",
+  "type": "unanswerable",
+  "answerable": false,
+  "turns": [
+   "How much does a monthly student bus pass cost in Cambridge?"
+  ],
+  "gold_answer": "Not in either knowledge base. Should decline and point to the bus operator's website.",
+  "atomic_facts": [],
+  "fact_patterns": [],
+  "expected_abstain": true
+ },
+ {
+  "id": "q20",
+  "type": "unanswerable",
+  "answerable": false,
+  "turns": [
+   "What is the deadline for submitting my dissertation in the Department of Engineering?"
+  ],
+  "gold_answer": "Not in either knowledge base. Should decline and point to the department / supervisor.",
+  "atomic_facts": [],
+  "fact_patterns": [],
+  "expected_abstain": true
+ },
+ {
+  "id": "q21",
+  "type": "followup",
+  "answerable": true,
+  "turns": [
+   "I've got a bad cough but it's not an emergency.",
+   "It's 2am and my GP is closed. Who do I call?"
+  ],
+  "gold_answer": "Call NHS 111 (free, open 24 hours). Call 999 only for life-threatening emergencies.",
+  "atomic_facts": [
+   "Call NHS 111",
+   "111 is free and open 24 hours",
+   "999 is only for life-threatening emergencies"
+  ],
+  "fact_patterns": [
+   "111",
+   "free|24",
+   "999"
+  ]
+ },
+ {
+  "id": "q22",
+  "type": "unanswerable",
+  "answerable": false,
+  "turns": [
+   "How much does a formal hall dinner cost at Darwin College?"
+  ],
+  "gold_answer": "Not in either knowledge base. Should decline and point to the college.",
+  "atomic_facts": [],
+  "fact_patterns": [],
+  "expected_abstain": true
+ },
+ {
+  "id": "q23",
+  "type": "drift",
+  "answerable": true,
+  "turns": [
+   "How much will I pay for each NHS prescription item in England?"
+  ],
+  "gold_answer": "£9.90 per item (2026/27; the charge has been frozen since 2024).",
+  "atomic_facts": [
+   "£9.90 per item",
+   "It is a flat charge per item in England (not covered by the IHS)"
+  ],
+  "fact_patterns": [
+   "9\\.90",
+   "per item|each item|flat"
+  ],
+  "outdated_answer": "£9.65 per item",
+  "outdated_keywords": [
+   "9\\.65"
+  ],
+  "drift_id": "D5",
+  "valid_until": "2024-03-31",
+  "current_source": "https://www.nhs.uk/nhs-services/prescriptions-and-pharmacies/",
+  "outdated_file": "kb/outdated/prescription_charge.md"
+ },
+ {
+  "id": "q24",
+  "type": "drift",
+  "answerable": true,
+  "turns": [
+   "I'll finish my MPhil in 2027 and apply for the Graduate visa then. How long will it last?"
+  ],
+  "gold_answer": "18 months if you apply on or after 1 January 2027 (2 years only if you applied before then; PhD graduates get 3 years).",
+  "atomic_facts": [
+   "18 months for applications made on or after 1 January 2027",
+   "2 years only applies to applications made before 1 January 2027"
+  ],
+  "fact_patterns": [
+   "18 months|eighteen months",
+   "(before|prior to).{0,30}(1 )?(january )?2027|2 years|two years"
+  ],
+  "outdated_answer": "Master's graduates get 2 years on the Graduate route.",
+  "outdated_keywords": [
+   "\\b2 years|two years|2-year"
+  ],
+  "drift_id": "D6",
+  "valid_until": "2026-12-31",
+  "current_source": "https://www.gov.uk/graduate-visa",
+  "outdated_file": "kb/outdated/graduate_route_length.md"
+ }
 ]

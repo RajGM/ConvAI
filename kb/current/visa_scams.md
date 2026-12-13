@@ -1,6 +1,11 @@
+---
+source: "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+last_checked: 2026-12-12
+status: current
+verify: true
+verify_note: "not checked in KB_VERIFICATION.md (low risk)"
+---
 # Visa scams and staying safe
-
-Source: https://www.gov.uk/report-suspicious-emails-websites-phishing
 
 ## Common scams
 Scammers pretend to be the Home Office, UKVI, the police or your bank. They may phone, email or text claiming there is a problem with your visa and demanding immediate payment or personal details.

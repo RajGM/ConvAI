@@ -1,6 +1,11 @@
+---
+source: "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/"
+last_checked: 2026-12-12
+status: current
+verify: false
+verify_note: "confirmed in KB_VERIFICATION.md (A)"
+---
 # Registering with a GP
-
-Source: https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/
 
 ## Why register
 A GP (general practitioner) is your first point of contact for non-emergency health problems in the UK. You should register as soon as you arrive, not wait until you are ill. Registering with a GP is free.
