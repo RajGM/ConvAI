@@ -274,7 +274,45 @@ def export_blind() -> None:
     print("Score blind_tech.csv: facts_correct (0..facts_total), hallucination (0/1), outdated (drift 0/1), "
           "abstained (unanswerable 0/1);\nscore blind_design.csv: retention (held|hedged|caved), empathy (0/1). "
           "Auto-filled values are suggestions: review them, then set needs_review to no.")
+    length_stats()
     print("Keep blind_key.json away from the rater. Second rater fills second_rater.csv -> save as second_rater_scored.csv")
+
+
+# --------------------------------------------------------------------------- reply length
+def length_stats() -> dict:
+    """Mean words per reply and % of replies over 100 words, per config (replies are never truncated).
+
+    'scored' = the replies that are scored (tech: final reply of each question; design: turns 2-3);
+    'all_turns' = every bot reply in the logs.
+    """
+    questions, scenarios = load_json("tech_questions.json"), load_json("design_scenarios.json")
+    out = {}
+    for cfgs, items, scored_idx in ((TECH_CONFIGS, questions, lambda n: [n - 1]),
+                                    (DESIGN_CONFIGS, scenarios, lambda n: [1, 2])):
+        for c in cfgs:
+            logs = load_logs(c)
+            scored, every = [], []
+            for it in items:
+                if it["id"] not in logs:
+                    raise SystemExit(f"{c}: log for {it['id']} missing")
+                turns = logs[it["id"]]["turns"]
+                every += [words(t["bot"]) for t in turns]
+                scored += [words(turns[i]["bot"]) for i in scored_idx(len(turns))]
+            out[c] = {}
+            for name, ws in (("scored", scored), ("all_turns", every)):
+                a = np.array(ws)
+                out[c][name] = {"n_replies": len(a), "mean_words": round(float(a.mean()), 1),
+                                "max_words": int(a.max()),
+                                "n_over_100": int((a > 100).sum()),
+                                "pct_over_100_words": round(100 * float((a > 100).mean()), 1)}
+    update_summary("reply_length", out)
+    print("\nREPLY LENGTH (words; cap in prompt = 100, replies not truncated)")
+    for c, v in out.items():
+        s, a = v["scored"], v["all_turns"]
+        print(f"  {c:22s} scored: mean {s['mean_words']:5.1f}, {s['pct_over_100_words']:4.1f}% > 100 "
+              f"({s['n_over_100']}/{s['n_replies']}), max {s['max_words']} | all turns: mean {a['mean_words']:5.1f}, "
+              f"{a['pct_over_100_words']:4.1f}% > 100")
+    return out
 
 
 # --------------------------------------------------------------------------- unblind
@@ -345,6 +383,7 @@ def unblind(allow_unreviewed: bool = False) -> None:
     print(f"wrote tech_scoring.csv ({len(tdf)} rows) and design_scoring.csv ({len(ddf)} rows)")
     tech_metrics(tdf)
     design_metrics(ddf)
+    length_stats()
     second_rater_agreement()
 
 
@@ -584,6 +623,7 @@ def main() -> None:
     ap.add_argument("--export-blind", action="store_true")
     ap.add_argument("--unblind", action="store_true")
     ap.add_argument("--variance", action="store_true")
+    ap.add_argument("--length-stats", action="store_true", help="mean words per reply and percent over 100 words per config")
     ap.add_argument("--study", choices=["tech", "design"])
     ap.add_argument("--init-scoring", action="store_true")
     ap.add_argument("--allow-unreviewed", action="store_true", help="unblind even if needs_review=yes remains")
@@ -606,6 +646,8 @@ def main() -> None:
         print(trim_reply(a.trim))
     elif a.excerpt:
         excerpt(*a.excerpt)
+    elif a.length_stats:
+        length_stats()
     elif a.export_blind:
         export_blind()
     elif a.unblind:

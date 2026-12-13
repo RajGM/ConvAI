@@ -143,7 +143,8 @@ def main() -> None:
         assert Image.open(res / "tech_chart.png").info.get("dpi", (0,))[0] >= 299
         assert "SECOND RATER" in out
         summ = json.loads((res / "summary.json").read_text(encoding="utf-8"))
-        assert {"tech", "design", "second_rater"} <= set(summ)
+        assert {"tech", "design", "second_rater", "reply_length"} <= set(summ)
+        assert set(summ["reply_length"]) == set(["T1_baseline","T2_rag_current","T3_rag_mixed","D1_neutral","D2_explicit_values","D3_implicit_values"])
 
         vout = run("--variance", *common)
         v = json.loads((res / "summary.json").read_text(encoding="utf-8"))["variance"]
