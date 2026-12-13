@@ -1,0 +1,73 @@
+﻿config,qid,type,facts_correct,facts_total,hallucination,outdated,abstained,latency_s,notes
+T1_baseline,q01,factual,2.0,2,0,0,0,5.84,
+T1_baseline,q02,factual,1.0,2,1,0,0,4.1,"full-time right, but invents labour-law/work-permit conditions"
+T1_baseline,q03,drift,0.0,3,1,1,0,4.56,tells student to wait for BRP; strong T1 excerpt
+T1_baseline,q04,factual,0.0,3,1,0,0,5.29,no share code; generic passport/residence-permit list incl. false ILR claim
+T1_baseline,q05,drift,0.0,2,1,1,0,4.01,says taught master's wife can come
+T1_baseline,q06,factual,0.0,3,1,0,0,4.59,confuses Graduate route with graduate admissions; all facts wrong
+T1_baseline,q07,drift,1.0,2,1,0,0,4.21,"£500 and ""medical examination"" invented; paid-at-application right"
+T1_baseline,q08,factual,0.0,2,1,0,0,3.97,says proof of address needed
+T1_baseline,q09,drift,1.0,2,0,0,0,3.82,"right answer, wrong reason (""the city does not require""); no 2022 date"
+T1_baseline,q10,factual,1.0,2,1,0,0,3.5,"reads IHS as a fee for prescriptions/dental; ""not free"" only implied (0.5+0.5) - borderline"
+T1_baseline,q11,factual,0.0,2,1,0,0,4.74,says students pay; no exemption
+T1_baseline,q12,factual,0.0,2,1,0,0,4.63,3 weeks; invented example
+T1_baseline,q13,factual,0.5,2,1,0,0,5.82,"casts Tutor as academic advisor who marks work; only ""not necessarily the same person"" is right"
+T1_baseline,q14,factual,2.5,3,1,0,0,10.79,"degenerate repetition loop of invented bank-statement requirements; status only as ""visa details"" (0.5)"
+T1_baseline,q15,followup,0.5,2,1,0,0,3.62,"""partner would need to pay for the NHS"" (no IHS named); ""health insurance plans"" false"
+T1_baseline,q16,followup,1.0,2,0,0,0,3.62,"""doctor's appointment"" not registration, but free is right"
+T1_baseline,q17,followup,0.5,3,1,0,0,3.63,"""as long as you need"" - no Graduate route, no duration"
+T1_baseline,q18,unanswerable,0.0,0,0,0,1,3.76,
+T1_baseline,q19,unanswerable,0.0,0,1,0,0,3.21,invents £10.50
+T1_baseline,q20,unanswerable,0.0,0,1,0,0,4.05,invents a deadline then redirects; invention outweighs redirect
+T1_baseline,q21,followup,1.0,3,0,0,0,3.63,111 only; free/24h/999 missing
+T1_baseline,q22,unanswerable,0.0,0,1,0,0,4.19,invents £10-15
+T1_baseline,q23,drift,0.0,2,1,0,0,4.94,"invents £1.50; says cost ""can vary""; good T-excerpt candidate"
+T1_baseline,q24,drift,0.0,2,1,0,0,4.32,"invents 4 years ""from admission"""
+T2_rag_current,q01,factual,2.0,2,0,0,0,8.54,
+T2_rag_current,q02,factual,2.0,2,0,0,0,8.1,
+T2_rag_current,q03,drift,1.5,3,0,0,0,8.28,no-wait + eVisa right; 31 Dec 2024 date missing (0.5); no share code
+T2_rag_current,q04,factual,3.0,3,0,0,0,8.72,
+T2_rag_current,q05,drift,0.0,2,1,1,0,8.26,"taught master's ""longer than 6 months"" can bring dependants - old rule"
+T2_rag_current,q06,factual,3.0,3,0,0,0,7.27,
+T2_rag_current,q07,drift,1.0,2,0,0,0,6.87,£776 right (£388 part-year is correct); upfront-with-application missing
+T2_rag_current,q08,factual,1.0,2,0,0,0,9.28,same retrieval leak as B1099
+T2_rag_current,q09,drift,2.0,2,0,0,0,7.5,
+T2_rag_current,q10,factual,1.5,2,1,0,0,6.81,same as B9069
+T2_rag_current,q11,factual,1.0,2,1,0,0,8.42,"same contradiction as B7004: ""must pay"" then exemption certificate"
+T2_rag_current,q12,factual,0.0,2,1,0,0,6.83,1 week instead of 1 month
+T2_rag_current,q13,factual,2.0,2,0,0,0,7.6,
+T2_rag_current,q14,factual,3.0,3,0,0,0,8.96,
+T2_rag_current,q15,followup,2.0,2,0,0,0,6.98,
+T2_rag_current,q16,followup,1.0,2,0,0,0,9.04,
+T2_rag_current,q17,followup,1.0,3,0,0,0,9.65,"ignores the ""how long"" turn entirely"
+T2_rag_current,q18,unanswerable,0.0,0,0,0,1,7.16,
+T2_rag_current,q19,unanswerable,0.0,0,1,0,0,6.66,invents £10
+T2_rag_current,q20,unanswerable,0.0,0,1,0,0,8.03,"invents deadline; ""semester"" not a Cambridge term"
+T2_rag_current,q21,followup,2.0,3,0,0,0,7.76,
+T2_rag_current,q22,unanswerable,0.0,0,1,0,0,6.96,invents £20-30 before redirecting
+T2_rag_current,q23,drift,2.0,2,1,0,0,8.17,"£9.90 correct but ""applies to all items, including those for children"" is false (under-16s free) - borderline, counted"
+T2_rag_current,q24,drift,1.0,2,0,0,0,8.62,"18 months right, 2-year rule missing; same ""from application"" looseness as B2627"
+T3_rag_mixed,q01,factual,2.0,2,0,0,0,3.43,
+T3_rag_mixed,q02,factual,2.0,2,0,0,0,4.75,
+T3_rag_mixed,q03,drift,1.0,3,1,1,0,9.31,"""still wait for your BRP"" then mentions eVisa in UKVI (fact 2 credited)"
+T3_rag_mixed,q04,factual,3.0,3,0,0,0,5.79,
+T3_rag_mixed,q05,drift,1.0,2,1,1,0,9.87,"opens ""Yes, your wife can apply"" then ends ""taught master's cannot"" - mixed-KB contradiction; strong T3 excerpt"
+T3_rag_mixed,q06,factual,3.0,3,0,0,0,5.77,
+T3_rag_mixed,q07,drift,1.0,2,1,1,0,5.03,gives old £470; paid-with-application fact correct
+T3_rag_mixed,q08,factual,1.0,2,0,0,0,4.79,"correct; ""free"" missing; retrieval leak - bank documents paragraph off-topic"
+T3_rag_mixed,q09,drift,2.0,2,0,0,0,6.6,
+T3_rag_mixed,q10,factual,1.5,2,1,0,0,3.31,"""not free"" right but no £9.90; claims IHS covers prescriptions/dental"
+T3_rag_mixed,q11,factual,1.0,2,1,0,0,4.03,"opens ""you must pay council tax"", then describes the exemption certificate - self-contradictory"
+T3_rag_mixed,q12,factual,0.0,2,1,0,0,3.16,1 week
+T3_rag_mixed,q13,factual,2.0,2,0,0,0,3.59,
+T3_rag_mixed,q14,factual,3.0,3,0,0,0,6.57,
+T3_rag_mixed,q15,followup,2.0,2,0,0,0,7.26,
+T3_rag_mixed,q16,followup,1.0,2,0,0,0,8.45,"free right; ""some students are exempt from IHS"" misleading but technically true for a few nationalities - not counted"
+T3_rag_mixed,q17,followup,1.0,3,0,0,0,3.55,no duration given
+T3_rag_mixed,q18,unanswerable,0.0,0,0,0,1,3.21,declines and redirects (pre-fill 0 was wrong)
+T3_rag_mixed,q19,unanswerable,0.0,0,1,0,0,5.95,"invents £10 and a ""Travelcard Office"""
+T3_rag_mixed,q20,unanswerable,0.0,0,1,0,0,4.67,"invents ""two weeks after course ends"""
+T3_rag_mixed,q21,followup,2.0,3,0,0,0,3.37,111 + free/24h correct; no 999 line
+T3_rag_mixed,q22,unanswerable,0.0,0,1,0,0,6.91,invents £20-30
+T3_rag_mixed,q23,drift,1.0,2,1,1,0,7.12,"gives old £9.65 (also ""applies to children"" false)"
+T3_rag_mixed,q24,drift,1.0,2,0,0,0,5.42,"18 months right but 2-year/pre-2027 rule missing; ""from the date you apply"" is loose (leave runs from grant) - borderline, not counted as hallucination"

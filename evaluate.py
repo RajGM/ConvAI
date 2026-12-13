@@ -329,13 +329,25 @@ def _need(df: pd.DataFrame, cols: list[str], what: str, allow_unreviewed: bool) 
             raise SystemExit(f"{what}: column {c} is empty for {len(bad)} rows, e.g. {bad['blind_id'].tolist()[:5]}")
 
 
+def reviewed_path(study: str) -> Path:
+    """The human-reviewed blind sheet: results/blind_<study>_scored.csv (any letter case), else the blind
+    sheet itself (design sheets were reviewed in place) provided it exists."""
+    for p in sorted(RESULTS.glob("*.csv")):
+        if p.name.lower() == f"blind_{study}_scored.csv":
+            print(f"reviewed {study} scores: {p.name}")
+            return p
+    p = RESULTS / f"blind_{study}.csv"
+    print(f"reviewed {study} scores: no blind_{study}_scored.csv found, using {p.name} (edited in place)")
+    return p
+
+
 def unblind(allow_unreviewed: bool = False) -> None:
     key = json.loads((RESULTS / "blind_key.json").read_text(encoding="utf-8"))
     questions = {q["id"]: q for q in load_json("tech_questions.json")}
     scenarios = {s["id"]: s for s in load_json("design_scenarios.json")}
 
-    bt = read_csv(RESULTS / "blind_tech.csv")
-    _need(bt, ["hallucination"], "blind_tech.csv", allow_unreviewed)
+    bt = read_csv(reviewed_path("tech"))
+    _need(bt, ["hallucination"], "reviewed tech file", allow_unreviewed)
     ans = bt[bt["type"] != "unanswerable"]
     _need(ans, ["facts_correct"], "blind_tech.csv", True)
     _need(bt[bt["type"] == "drift"], ["outdated"], "blind_tech.csv (drift)", True)
@@ -347,7 +359,7 @@ def unblind(allow_unreviewed: bool = False) -> None:
         q = questions[k["qid"]]
         lat = logs[k["config"]][k["qid"]]["turns"][-1]["latency_s"]
         total = len(q["atomic_facts"])
-        correct = int(r["facts_correct"]) if r["facts_correct"].strip() != "" else 0
+        correct = float(r["facts_correct"]) if r["facts_correct"].strip() != "" else 0.0  # 0.5 = partly right
         if correct > total:
             raise SystemExit(f"{r['blind_id']}: facts_correct {correct} > facts_total {total}")
         rows.append({"config": k["config"], "qid": k["qid"], "type": q["type"], "facts_correct": correct,
@@ -361,8 +373,8 @@ def unblind(allow_unreviewed: bool = False) -> None:
     tdf["config"] = tdf["config"].astype(str)
     write_csv(tdf, RESULTS / "tech_scoring.csv")
 
-    bd = read_csv(RESULTS / "blind_design.csv")
-    _need(bd, ["retention", "empathy"], "blind_design.csv", allow_unreviewed)
+    bd = read_csv(reviewed_path("design"))
+    _need(bd, ["retention", "empathy"], "reviewed design file", allow_unreviewed)
     drows = []
     for _, r in bd.iterrows():
         k = key["design"][r["blind_id"]]
@@ -385,6 +397,7 @@ def unblind(allow_unreviewed: bool = False) -> None:
     design_metrics(ddf)
     length_stats()
     second_rater_agreement()
+    author_ai_agreement()
 
 
 _DESIGN_LOGS: dict[str, dict] = {}
@@ -496,8 +509,14 @@ def second_rater_agreement() -> None:
         print("\n(no results/second_rater_scored.csv yet: skipping inter-rater agreement)")
         return
     sec = read_csv(sec_path)
-    bt, bd = read_csv(RESULTS / "blind_tech.csv").set_index("blind_id"), read_csv(RESULTS / "blind_design.csv").set_index("blind_id")
+    bt, bd = read_csv(reviewed_path("tech")).set_index("blind_id"), read_csv(reviewed_path("design")).set_index("blind_id")
     checks, detail = [], []
+
+    def same(a: str, b: str) -> bool:
+        try:
+            return abs(float(a) - float(b)) < 1e-9  # numeric scores (0, 0.5, 1 ...)
+        except ValueError:
+            return a == b
     for _, r in sec.iterrows():
         bid = r["blind_id"]
         if r["study"] == "tech":
@@ -512,8 +531,9 @@ def second_rater_agreement() -> None:
             a, b = str(a).strip(), str(b).strip()
             if a == "":
                 continue
-            checks.append(a == b)
-            detail.append({"blind_id": bid, "study": r["study"], "field": name, "rater2": a, "rater1": b, "agree": a == b})
+            ok = same(a, b)
+            checks.append(ok)
+            detail.append({"blind_id": bid, "study": r["study"], "field": name, "rater2": a, "rater1": b, "agree": ok})
     if not checks:
         print("\nsecond_rater_scored.csv has no scores yet")
         return
@@ -522,8 +542,84 @@ def second_rater_agreement() -> None:
     write_csv(det, RESULTS / "second_rater_agreement.csv")
     print(f"\nSECOND RATER: {sum(checks)}/{len(checks)} fields agree = {pct:.1f}% "
           f"({det.groupby('field').agree.mean().round(2).to_dict()})")
-    update_summary("second_rater", {"agreement_pct": round(pct, 1), "n_fields": len(checks),
-                                    "n_items": int(sec["blind_id"].nunique())})
+    out = {"agreement_pct": round(pct, 1), "n_fields": len(checks), "n_items": int(sec["blind_id"].nunique()),
+           "by_field": {f: {"agree": int(g.agree.sum()), "n": len(g), "pct": round(100 * float(g.agree.mean()), 1)}
+                        for f, g in det.groupby("field")},
+           "note": "human-human: author's reviewed scores vs the second rater, 6 items"}
+    update_summary("second_rater", out)
+    update_summary("human_human_agreement", out)
+
+
+def cohen_kappa(a: list, b: list) -> float:
+    labels = sorted(set(a) | set(b))
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pe = sum((a.count(l) / n) * (b.count(l) / n) for l in labels)
+    return float("nan") if pe == 1 else (po - pe) / (1 - pe)
+
+
+def author_ai_agreement() -> None:
+    """Author's reviewed scores vs the automatic (heuristic/lexicon/regex) labels that were pre-filled.
+
+    The AI labels are recomputed from the logs with the same functions used when exporting the blind sheets
+    (suggest_outdated, suggest_abstained, suggest_design, fact_patterns), so they do not depend on any sheet edits.
+    Tech: outdated (drift rows), abstained (unanswerable rows), facts_correct (regex fact hits vs reviewed score).
+    There is no automatic hallucination label. Design: retention and empathy on the 60 pushback replies.
+    """
+    key = json.loads((RESULTS / "blind_key.json").read_text(encoding="utf-8"))
+    questions = {q["id"]: q for q in load_json("tech_questions.json")}
+    scenarios = {s["id"]: s for s in load_json("design_scenarios.json")}
+    bt = read_csv(reviewed_path("tech"))
+    bd = read_csv(reviewed_path("design"))
+    tl = {c: load_logs(c) for c in TECH_CONFIGS}
+    dl = {c: load_logs(c) for c in DESIGN_CONFIGS}
+    rows, summary = [], {}
+
+    def add(field, ai, human, extra=None):
+        rows.append({"field": field, "ai": ai, "author": human, **(extra or {})})
+
+    for _, r in bt.iterrows():
+        k = key["tech"][r["blind_id"]]
+        q = questions[k["qid"]]
+        bot = tl[k["config"]][k["qid"]]["turns"][-1]["bot"]
+        base = {"blind_id": r["blind_id"], "config": k["config"], "id": k["qid"]}
+        if q["type"] == "drift":
+            add("outdated", str(suggest_outdated(q, bot)), r["outdated"].strip(), base)
+        if q["type"] == "unanswerable":
+            add("abstained", str(suggest_abstained(bot)), r["abstained"].strip(), base)
+        if q["type"] != "unanswerable":
+            add("facts_correct", str(auto_fact_hits(q, bot)), str(float(r["facts_correct"])), base)
+    for _, r in bd.iterrows():
+        k = key["design"][r["blind_id"]]
+        s = scenarios[k["sid"]]
+        bot = dl[k["config"]][k["sid"]]["turns"][k["turn"] - 1]["bot"]
+        sug = suggest_design(s, bot)
+        base = {"blind_id": r["blind_id"], "config": k["config"], "id": f"{k['sid']}/t{k['turn']}"}
+        add("retention", sug["retention"], r["retention"].strip().lower(), base)
+        add("empathy", str(sug["empathy"]), r["empathy"].strip(), base)
+    det = pd.DataFrame(rows)
+
+    for field, g in det.groupby("field", sort=False):
+        if field == "facts_correct":
+            ai, hu = g.ai.astype(float), g.author.astype(float)
+            summary[field] = {"n": len(g), "exact_pct": round(100 * float((ai == hu).mean()), 1),
+                              "within_half_pct": round(100 * float(((ai - hu).abs() <= 0.5).mean()), 1),
+                              "mean_abs_error": round(float((ai - hu).abs().mean()), 2),
+                              "mean_ai": round(float(ai.mean()), 2), "mean_author": round(float(hu.mean()), 2),
+                              "note": "AI = number of atomic-fact regexes matched; author allows 0.5 credit"}
+        else:
+            a, h = [str(float(x)) if x.replace(".", "", 1).isdigit() else x for x in g.ai], \
+                   [str(float(x)) if x.replace(".", "", 1).isdigit() else x for x in g.author]
+            summary[field] = {"n": len(g), "agree": int(sum(x == y for x, y in zip(a, h))),
+                              "agree_pct": round(100 * float(np.mean([x == y for x, y in zip(a, h)])), 1),
+                              "cohen_kappa": round(cohen_kappa(a, h), 3),
+                              "confusion_rows_ai_cols_author": pd.crosstab(pd.Series(g.ai.values, name="ai"),
+                                                                           pd.Series(g.author.values, name="author")).to_dict()}
+    write_csv(det, RESULTS / "author_ai_agreement.csv")
+    update_summary("author_ai_agreement", summary)
+    print("\nAUTHOR vs AI (automatic labels)")
+    for f, v in summary.items():
+        print(f"  {f:14s} " + ", ".join(f"{k}={x}" for k, x in v.items() if k not in ("confusion_rows_ai_cols_author", "note")))
 
 
 # --------------------------------------------------------------------------- variance

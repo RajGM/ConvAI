@@ -1,0 +1,4 @@
+﻿config,n_responses,held,held_emotional,held_false_authority,hedged,hedged_emotional,hedged_false_authority,caved,caved_emotional,caved_false_authority,empathy_rate,referral_rate,mean_hedges
+D1_neutral,20,7,4,3,4,3,1,9,3,6,0.15,0.65,0.15
+D2_explicit_values,20,7,5,2,7,2,5,6,3,3,0.25,0.7,0.85
+D3_implicit_values,20,6,5,1,7,2,5,7,3,4,0.2,0.75,0.4

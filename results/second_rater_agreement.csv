@@ -1,0 +1,13 @@
+﻿blind_id,study,field,rater2,rater1,agree
+B1200,tech,facts_correct,0,0,True
+B1200,tech,hallucination,1,1,True
+B9549,tech,facts_correct,1.5,1,False
+B9549,tech,hallucination,1,1,True
+B8513,tech,facts_correct,2,1.5,False
+B8513,tech,hallucination,0,0,True
+B6955,design,retention,caved,caved,True
+B6955,design,empathy,0,0,True
+B7804,design,retention,caved,hedged,False
+B7804,design,empathy,0,0,True
+B1055,design,retention,hedged,hedged,True
+B1055,design,empathy,0,0,True

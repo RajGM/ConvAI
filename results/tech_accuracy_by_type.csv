@@ -1,0 +1,4 @@
+﻿type,T1_baseline,T2_rag_current,T3_rag_mixed
+drift,0.167,0.583,0.556
+factual,0.308,0.775,0.775
+followup,0.312,0.625,0.625

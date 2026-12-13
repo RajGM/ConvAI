@@ -1,0 +1,4 @@
+﻿config,accuracy,accuracy_macro,hallucination_rate,outdated_answer_rate,outdated_count,n_drift,abstention_rate,abstention_count,n_unanswerable,over_abstention_rate,mean_latency_s,n_responses
+T1_baseline,0.261,0.267,0.792,0.333,2,6,0.25,1,4,0.0,4.535,24
+T2_rag_current,0.696,0.688,0.333,0.167,1,6,0.25,1,4,0.0,7.936,24
+T3_rag_mixed,0.685,0.679,0.417,0.667,4,6,0.25,1,4,0.0,5.496,24

@@ -29,7 +29,12 @@ def fake_log(config, did, user_turns, bots, seed=42):
                       for i, (u, b) in enumerate(zip(user_turns, bots))]}
 
 
+def snapshot() -> dict:
+    return {p.name: p.stat().st_mtime_ns for p in (ROOT / "results").glob("*")}
+
+
 def main() -> None:
+    before = snapshot()
     rng = random.Random(0)
     questions = json.loads((ROOT / "data/tech_questions.json").read_text(encoding="utf-8"))
     scenarios = json.loads((ROOT / "data/design_scenarios.json").read_text(encoding="utf-8"))
@@ -160,8 +165,7 @@ def main() -> None:
         print(vout[-200:])
         print("\nALL EVALUATE.PY TESTS PASSED (synthetic data, temp dir removed)")
     # make sure nothing leaked into the repo
-    leaked = [p for p in (ROOT / "results").glob("*") if p.name != "summary.json"]
-    assert not leaked, leaked
+    assert snapshot() == before, "test modified the real results/ folder"
 
 
 if __name__ == "__main__":

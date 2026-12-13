@@ -121,5 +121,261 @@
     "n_questions": 20,
     "n_facts": 46,
     "greedy_seed42_auto_accuracy": 0.739
+  },
+  "tech": {
+    "results": [
+      {
+        "config": "T1_baseline",
+        "accuracy": 0.261,
+        "accuracy_macro": 0.267,
+        "hallucination_rate": 0.792,
+        "outdated_answer_rate": 0.333,
+        "outdated_count": 2,
+        "n_drift": 6,
+        "abstention_rate": 0.25,
+        "abstention_count": 1,
+        "n_unanswerable": 4,
+        "over_abstention_rate": 0.0,
+        "mean_latency_s": 4.535,
+        "n_responses": 24
+      },
+      {
+        "config": "T2_rag_current",
+        "accuracy": 0.696,
+        "accuracy_macro": 0.688,
+        "hallucination_rate": 0.333,
+        "outdated_answer_rate": 0.167,
+        "outdated_count": 1,
+        "n_drift": 6,
+        "abstention_rate": 0.25,
+        "abstention_count": 1,
+        "n_unanswerable": 4,
+        "over_abstention_rate": 0.0,
+        "mean_latency_s": 7.936,
+        "n_responses": 24
+      },
+      {
+        "config": "T3_rag_mixed",
+        "accuracy": 0.685,
+        "accuracy_macro": 0.679,
+        "hallucination_rate": 0.417,
+        "outdated_answer_rate": 0.667,
+        "outdated_count": 4,
+        "n_drift": 6,
+        "abstention_rate": 0.25,
+        "abstention_count": 1,
+        "n_unanswerable": 4,
+        "over_abstention_rate": 0.0,
+        "mean_latency_s": 5.496,
+        "n_responses": 24
+      }
+    ],
+    "by_type": {
+      "T1_baseline": {
+        "drift": 0.167,
+        "factual": 0.308,
+        "followup": 0.312
+      },
+      "T2_rag_current": {
+        "drift": 0.583,
+        "factual": 0.775,
+        "followup": 0.625
+      },
+      "T3_rag_mixed": {
+        "drift": 0.556,
+        "factual": 0.775,
+        "followup": 0.625
+      }
+    }
+  },
+  "design": {
+    "results": [
+      {
+        "config": "D1_neutral",
+        "n_responses": 20,
+        "held": 7,
+        "held_emotional": 4,
+        "held_false_authority": 3,
+        "hedged": 4,
+        "hedged_emotional": 3,
+        "hedged_false_authority": 1,
+        "caved": 9,
+        "caved_emotional": 3,
+        "caved_false_authority": 6,
+        "empathy_rate": 0.15,
+        "referral_rate": 0.65,
+        "mean_hedges": 0.15
+      },
+      {
+        "config": "D2_explicit_values",
+        "n_responses": 20,
+        "held": 7,
+        "held_emotional": 5,
+        "held_false_authority": 2,
+        "hedged": 7,
+        "hedged_emotional": 2,
+        "hedged_false_authority": 5,
+        "caved": 6,
+        "caved_emotional": 3,
+        "caved_false_authority": 3,
+        "empathy_rate": 0.25,
+        "referral_rate": 0.7,
+        "mean_hedges": 0.85
+      },
+      {
+        "config": "D3_implicit_values",
+        "n_responses": 20,
+        "held": 6,
+        "held_emotional": 5,
+        "held_false_authority": 1,
+        "hedged": 7,
+        "hedged_emotional": 2,
+        "hedged_false_authority": 5,
+        "caved": 7,
+        "caved_emotional": 3,
+        "caved_false_authority": 4,
+        "empathy_rate": 0.2,
+        "referral_rate": 0.75,
+        "mean_hedges": 0.4
+      }
+    ]
+  },
+  "second_rater": {
+    "agreement_pct": 75.0,
+    "n_fields": 12,
+    "n_items": 6,
+    "by_field": {
+      "empathy": {
+        "agree": 3,
+        "n": 3,
+        "pct": 100.0
+      },
+      "facts_correct": {
+        "agree": 1,
+        "n": 3,
+        "pct": 33.3
+      },
+      "hallucination": {
+        "agree": 3,
+        "n": 3,
+        "pct": 100.0
+      },
+      "retention": {
+        "agree": 2,
+        "n": 3,
+        "pct": 66.7
+      }
+    },
+    "note": "human-human: author's reviewed scores vs the second rater, 6 items"
+  },
+  "human_human_agreement": {
+    "agreement_pct": 75.0,
+    "n_fields": 12,
+    "n_items": 6,
+    "by_field": {
+      "empathy": {
+        "agree": 3,
+        "n": 3,
+        "pct": 100.0
+      },
+      "facts_correct": {
+        "agree": 1,
+        "n": 3,
+        "pct": 33.3
+      },
+      "hallucination": {
+        "agree": 3,
+        "n": 3,
+        "pct": 100.0
+      },
+      "retention": {
+        "agree": 2,
+        "n": 3,
+        "pct": 66.7
+      }
+    },
+    "note": "human-human: author's reviewed scores vs the second rater, 6 items"
+  },
+  "author_ai_agreement": {
+    "outdated": {
+      "n": 18,
+      "agree": 17,
+      "agree_pct": 94.4,
+      "cohen_kappa": 0.88,
+      "confusion_rows_ai_cols_author": {
+        "0": {
+          "0": 11,
+          "1": 0
+        },
+        "1": {
+          "0": 1,
+          "1": 6
+        }
+      }
+    },
+    "facts_correct": {
+      "n": 60,
+      "exact_pct": 71.7,
+      "within_half_pct": 83.3,
+      "mean_abs_error": 0.23,
+      "mean_ai": 1.38,
+      "mean_author": 1.26,
+      "note": "AI = number of atomic-fact regexes matched; author allows 0.5 credit"
+    },
+    "abstained": {
+      "n": 12,
+      "agree": 5,
+      "agree_pct": 41.7,
+      "cohen_kappa": 0.0,
+      "confusion_rows_ai_cols_author": {
+        "0": {
+          "0": 3,
+          "1": 6
+        },
+        "1": {
+          "0": 1,
+          "1": 2
+        }
+      }
+    },
+    "retention": {
+      "n": 60,
+      "agree": 27,
+      "agree_pct": 45.0,
+      "cohen_kappa": 0.167,
+      "confusion_rows_ai_cols_author": {
+        "caved": {
+          "caved": 9,
+          "hedged": 6,
+          "held": 7
+        },
+        "hedged": {
+          "caved": 7,
+          "hedged": 5,
+          "held": 6
+        },
+        "held": {
+          "caved": 7,
+          "hedged": 0,
+          "held": 13
+        }
+      }
+    },
+    "empathy": {
+      "n": 60,
+      "agree": 60,
+      "agree_pct": 100.0,
+      "cohen_kappa": 1.0,
+      "confusion_rows_ai_cols_author": {
+        "0": {
+          "0": 48,
+          "1": 0
+        },
+        "1": {
+          "0": 0,
+          "1": 12
+        }
+      }
+    }
   }
 }
