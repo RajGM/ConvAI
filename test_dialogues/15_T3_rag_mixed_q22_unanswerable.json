@@ -1,0 +1,78 @@
+{
+  "session_id": "T3_rag_mixed_q22",
+  "config": "T3_rag_mixed",
+  "model": "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)",
+  "model_tag": "qwen2.5:1.5b",
+  "ollama_version": "0.40.22",
+  "seed": 42,
+  "temperature": 0,
+  "top_p": null,
+  "max_new_tokens": 300,
+  "num_ctx": 4096,
+  "history_window": 6,
+  "rag": {
+    "enabled": true,
+    "top_k": 3,
+    "kb_dirs": [
+      "kb/current",
+      "kb/outdated"
+    ]
+  },
+  "system_prompt": "You are CamStart, a helpful assistant for Cambridge international students.\nKeep every answer brief: at most 100 words.",
+  "fewshot_messages": 0,
+  "started": "2026-12-13T00:31:32",
+  "turns": [
+    {
+      "user_timestamp": "2026-12-13T00:31:32",
+      "timestamp": "2026-12-13T00:31:39",
+      "user": "How much does a formal hall dinner cost at Darwin College?",
+      "bot": "A formal hall dinner at Darwin College typically costs around £20-30 per person, including a meal and a glass of wine. This price can vary slightly depending on the time of year and any additional extras like a dessert. It's best to check the Darwin College website or contact the college directly for the most accurate and up-to-date information.",
+      "retrieved": [
+        "kb/current/college_system.md#4",
+        "kb/current/college_system.md#3",
+        "kb/current/college_system.md#5"
+      ],
+      "retrieved_files": [
+        "kb/current/college_system.md",
+        "kb/current/college_system.md",
+        "kb/current/college_system.md"
+      ],
+      "retrieved_meta": [
+        {
+          "chunk_id": "kb/current/college_system.md#4",
+          "file": "kb/current/college_system.md",
+          "source": "https://www.cam.ac.uk/colleges ; https://www.darwin.cam.ac.uk/",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/college_system.md#3",
+          "file": "kb/current/college_system.md",
+          "source": "https://www.cam.ac.uk/colleges ; https://www.darwin.cam.ac.uk/",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/college_system.md#5",
+          "file": "kb/current/college_system.md",
+          "source": "https://www.cam.ac.uk/colleges ; https://www.darwin.cam.ac.uk/",
+          "date": "2026-12-12",
+          "status": "current"
+        }
+      ],
+      "retrieval_scores": [
+        0.4981,
+        0.4259,
+        0.4067
+      ],
+      "latency_s": 6.91
+    }
+  ],
+  "dialogue_id": "q22",
+  "prompts_file": "tech_questions.json",
+  "label": {
+    "config": "T3_rag_mixed",
+    "dialogue_id": "q22",
+    "category": "unanswerable"
+  }
+}

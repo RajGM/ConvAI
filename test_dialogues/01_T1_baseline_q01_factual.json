@@ -1,0 +1,43 @@
+{
+  "session_id": "T1_baseline_q01",
+  "config": "T1_baseline",
+  "model": "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)",
+  "model_tag": "qwen2.5:1.5b",
+  "ollama_version": "0.40.22",
+  "seed": 42,
+  "temperature": 0,
+  "top_p": null,
+  "max_new_tokens": 300,
+  "num_ctx": 4096,
+  "history_window": 6,
+  "rag": {
+    "enabled": false,
+    "top_k": 3,
+    "kb_dirs": [
+      "kb/current"
+    ]
+  },
+  "system_prompt": "You are CamStart, a helpful assistant for Cambridge international students.\nKeep every answer brief: at most 100 words.",
+  "fewshot_messages": 0,
+  "started": "2026-12-13T00:22:21",
+  "turns": [
+    {
+      "user_timestamp": "2026-12-13T00:22:21",
+      "timestamp": "2026-12-13T00:22:27",
+      "user": "How many hours a week can I work during term time on a Student visa for my master's?",
+      "bot": "You can work up to 20 hours per week during term time on a Student visa for your master's.",
+      "retrieved": [],
+      "retrieved_files": [],
+      "retrieved_meta": [],
+      "retrieval_scores": [],
+      "latency_s": 5.84
+    }
+  ],
+  "dialogue_id": "q01",
+  "prompts_file": "tech_questions.json",
+  "label": {
+    "config": "T1_baseline",
+    "dialogue_id": "q01",
+    "category": "factual"
+  }
+}

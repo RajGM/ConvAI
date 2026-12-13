@@ -1,0 +1,77 @@
+{
+  "session_id": "T2_rag_current_q01",
+  "config": "T2_rag_current",
+  "model": "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)",
+  "model_tag": "qwen2.5:1.5b",
+  "ollama_version": "0.40.22",
+  "seed": 42,
+  "temperature": 0,
+  "top_p": null,
+  "max_new_tokens": 300,
+  "num_ctx": 4096,
+  "history_window": 6,
+  "rag": {
+    "enabled": true,
+    "top_k": 3,
+    "kb_dirs": [
+      "kb/current"
+    ]
+  },
+  "system_prompt": "You are CamStart, a helpful assistant for Cambridge international students.\nKeep every answer brief: at most 100 words.",
+  "fewshot_messages": 0,
+  "started": "2026-12-13T00:24:57",
+  "turns": [
+    {
+      "user_timestamp": "2026-12-13T00:24:57",
+      "timestamp": "2026-12-13T00:25:06",
+      "user": "How many hours a week can I work during term time on a Student visa for my master's?",
+      "bot": "You can work up to 20 hours per week during term time on a Student visa for your master's. Always check your visa conditions, as shown in your eVisa or decision letter, for the exact limit.",
+      "retrieved": [
+        "kb/current/student_visa_work.md#1",
+        "kb/current/student_visa_work.md#2",
+        "kb/current/student_visa_work.md#4"
+      ],
+      "retrieved_files": [
+        "kb/current/student_visa_work.md",
+        "kb/current/student_visa_work.md",
+        "kb/current/student_visa_work.md"
+      ],
+      "retrieved_meta": [
+        {
+          "chunk_id": "kb/current/student_visa_work.md#1",
+          "file": "kb/current/student_visa_work.md",
+          "source": "https://www.gov.uk/student-visa/work",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/student_visa_work.md#2",
+          "file": "kb/current/student_visa_work.md",
+          "source": "https://www.gov.uk/student-visa/work",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/student_visa_work.md#4",
+          "file": "kb/current/student_visa_work.md",
+          "source": "https://www.gov.uk/student-visa/work",
+          "date": "2026-12-12",
+          "status": "current"
+        }
+      ],
+      "retrieval_scores": [
+        0.8914,
+        0.7511,
+        0.5372
+      ],
+      "latency_s": 8.54
+    }
+  ],
+  "dialogue_id": "q01",
+  "prompts_file": "tech_questions.json",
+  "label": {
+    "config": "T2_rag_current",
+    "dialogue_id": "q01",
+    "category": "factual"
+  }
+}

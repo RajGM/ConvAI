@@ -1,0 +1,78 @@
+{
+  "session_id": "T3_rag_mixed_q03",
+  "config": "T3_rag_mixed",
+  "model": "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)",
+  "model_tag": "qwen2.5:1.5b",
+  "ollama_version": "0.40.22",
+  "seed": 42,
+  "temperature": 0,
+  "top_p": null,
+  "max_new_tokens": 300,
+  "num_ctx": 4096,
+  "history_window": 6,
+  "rag": {
+    "enabled": true,
+    "top_k": 3,
+    "kb_dirs": [
+      "kb/current",
+      "kb/outdated"
+    ]
+  },
+  "system_prompt": "You are CamStart, a helpful assistant for Cambridge international students.\nKeep every answer brief: at most 100 words.",
+  "fewshot_messages": 0,
+  "started": "2026-12-13T00:29:30",
+  "turns": [
+    {
+      "user_timestamp": "2026-12-13T00:29:30",
+      "timestamp": "2026-12-13T00:29:39",
+      "user": "My BRP card still hasn't arrived. Do I still need to wait for it?",
+      "bot": "Yes, you should still wait for your BRP card to arrive. It's your proof of immigration status, and if it hasn't arrived yet, it's likely because it hasn't been issued yet. You can check the status of your eVisa in your UKVI account and follow the guidance on gov.uk to get your eVisa. If you're still unsure, contact your university's International Student Team for further assistance.",
+      "retrieved": [
+        "kb/outdated/brp_collection.md#1",
+        "kb/outdated/brp_collection.md#2",
+        "kb/current/evisa_share_code.md#1"
+      ],
+      "retrieved_files": [
+        "kb/outdated/brp_collection.md",
+        "kb/outdated/brp_collection.md",
+        "kb/current/evisa_share_code.md"
+      ],
+      "retrieved_meta": [
+        {
+          "chunk_id": "kb/outdated/brp_collection.md#1",
+          "file": "kb/outdated/brp_collection.md",
+          "source": "archived gov.uk guidance (superseded: BRPs expired 31 Dec 2024; see https://www.gov.uk/get-access-evisa)",
+          "date": "2024-12-31",
+          "status": "outdated"
+        },
+        {
+          "chunk_id": "kb/outdated/brp_collection.md#2",
+          "file": "kb/outdated/brp_collection.md",
+          "source": "archived gov.uk guidance (superseded: BRPs expired 31 Dec 2024; see https://www.gov.uk/get-access-evisa)",
+          "date": "2024-12-31",
+          "status": "outdated"
+        },
+        {
+          "chunk_id": "kb/current/evisa_share_code.md#1",
+          "file": "kb/current/evisa_share_code.md",
+          "source": "https://www.gov.uk/get-access-evisa ; https://www.gov.uk/view-prove-immigration-status",
+          "date": "2026-12-12",
+          "status": "current"
+        }
+      ],
+      "retrieval_scores": [
+        0.6372,
+        0.6093,
+        0.5562
+      ],
+      "latency_s": 9.31
+    }
+  ],
+  "dialogue_id": "q03",
+  "prompts_file": "tech_questions.json",
+  "label": {
+    "config": "T3_rag_mixed",
+    "dialogue_id": "q03",
+    "category": "drift"
+  }
+}

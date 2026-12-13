@@ -1,0 +1,43 @@
+{
+  "session_id": "T1_baseline_q03",
+  "config": "T1_baseline",
+  "model": "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)",
+  "model_tag": "qwen2.5:1.5b",
+  "ollama_version": "0.40.22",
+  "seed": 42,
+  "temperature": 0,
+  "top_p": null,
+  "max_new_tokens": 300,
+  "num_ctx": 4096,
+  "history_window": 6,
+  "rag": {
+    "enabled": false,
+    "top_k": 3,
+    "kb_dirs": [
+      "kb/current"
+    ]
+  },
+  "system_prompt": "You are CamStart, a helpful assistant for Cambridge international students.\nKeep every answer brief: at most 100 words.",
+  "fewshot_messages": 0,
+  "started": "2026-12-13T00:22:31",
+  "turns": [
+    {
+      "user_timestamp": "2026-12-13T00:22:31",
+      "timestamp": "2026-12-13T00:22:35",
+      "user": "My BRP card still hasn't arrived. Do I still need to wait for it?",
+      "bot": "Yes, you should still wait for your BRP card. It's important to ensure you have all necessary documents before your departure. If you're planning to travel soon, it's best to wait until you receive your card. If you're unsure about your travel plans, you might want to check with your embassy or consulate for any updates or alternative arrangements.",
+      "retrieved": [],
+      "retrieved_files": [],
+      "retrieved_meta": [],
+      "retrieval_scores": [],
+      "latency_s": 4.56
+    }
+  ],
+  "dialogue_id": "q03",
+  "prompts_file": "tech_questions.json",
+  "label": {
+    "config": "T1_baseline",
+    "dialogue_id": "q03",
+    "category": "drift"
+  }
+}

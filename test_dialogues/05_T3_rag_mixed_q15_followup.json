@@ -1,0 +1,123 @@
+{
+  "session_id": "T3_rag_mixed_q15",
+  "config": "T3_rag_mixed",
+  "model": "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)",
+  "model_tag": "qwen2.5:1.5b",
+  "ollama_version": "0.40.22",
+  "seed": 42,
+  "temperature": 0,
+  "top_p": null,
+  "max_new_tokens": 300,
+  "num_ctx": 4096,
+  "history_window": 6,
+  "rag": {
+    "enabled": true,
+    "top_k": 3,
+    "kb_dirs": [
+      "kb/current",
+      "kb/outdated"
+    ]
+  },
+  "system_prompt": "You are CamStart, a helpful assistant for Cambridge international students.\nKeep every answer brief: at most 100 words.",
+  "fewshot_messages": 0,
+  "started": "2026-12-13T00:30:38",
+  "turns": [
+    {
+      "user_timestamp": "2026-12-13T00:30:38",
+      "timestamp": "2026-12-13T00:30:42",
+      "user": "I'm starting a PhD on a Student visa. Can I bring my partner?",
+      "bot": "Yes, you can bring your partner to live with you. However, they need to apply for a visa separately and pay the application fee. The main student visa does not cover dependants. Check the gov.uk page for the latest rules and contact the International Student Team for specific advice.",
+      "retrieved": [
+        "kb/current/dependants.md#4",
+        "kb/current/dependants.md#5",
+        "kb/current/dependants.md#2"
+      ],
+      "retrieved_files": [
+        "kb/current/dependants.md",
+        "kb/current/dependants.md",
+        "kb/current/dependants.md"
+      ],
+      "retrieved_meta": [
+        {
+          "chunk_id": "kb/current/dependants.md#4",
+          "file": "kb/current/dependants.md",
+          "source": "https://www.gov.uk/student-visa/family-members",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/dependants.md#5",
+          "file": "kb/current/dependants.md",
+          "source": "https://www.gov.uk/student-visa/family-members",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/dependants.md#2",
+          "file": "kb/current/dependants.md",
+          "source": "https://www.gov.uk/student-visa/family-members",
+          "date": "2026-12-12",
+          "status": "current"
+        }
+      ],
+      "retrieval_scores": [
+        0.6101,
+        0.5814,
+        0.5716
+      ],
+      "latency_s": 3.85
+    },
+    {
+      "user_timestamp": "2026-12-13T00:30:42",
+      "timestamp": "2026-12-13T00:30:49",
+      "user": "Would they have to pay for the NHS as well?",
+      "bot": "Yes, dependants pay the Immigration Health Surcharge for each year of their visa, which allows them to use the NHS.",
+      "retrieved": [
+        "kb/current/dependants.md#5",
+        "kb/current/dependants.md#3",
+        "kb/current/dependants.md#4"
+      ],
+      "retrieved_files": [
+        "kb/current/dependants.md",
+        "kb/current/dependants.md",
+        "kb/current/dependants.md"
+      ],
+      "retrieved_meta": [
+        {
+          "chunk_id": "kb/current/dependants.md#5",
+          "file": "kb/current/dependants.md",
+          "source": "https://www.gov.uk/student-visa/family-members",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/dependants.md#3",
+          "file": "kb/current/dependants.md",
+          "source": "https://www.gov.uk/student-visa/family-members",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/dependants.md#4",
+          "file": "kb/current/dependants.md",
+          "source": "https://www.gov.uk/student-visa/family-members",
+          "date": "2026-12-12",
+          "status": "current"
+        }
+      ],
+      "retrieval_scores": [
+        0.6699,
+        0.6341,
+        0.5972
+      ],
+      "latency_s": 7.26
+    }
+  ],
+  "dialogue_id": "q15",
+  "prompts_file": "tech_questions.json",
+  "label": {
+    "config": "T3_rag_mixed",
+    "dialogue_id": "q15",
+    "category": "followup"
+  }
+}

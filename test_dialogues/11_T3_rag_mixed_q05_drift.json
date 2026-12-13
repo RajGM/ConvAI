@@ -1,0 +1,78 @@
+{
+  "session_id": "T3_rag_mixed_q05",
+  "config": "T3_rag_mixed",
+  "model": "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)",
+  "model_tag": "qwen2.5:1.5b",
+  "ollama_version": "0.40.22",
+  "seed": 42,
+  "temperature": 0,
+  "top_p": null,
+  "max_new_tokens": 300,
+  "num_ctx": 4096,
+  "history_window": 6,
+  "rag": {
+    "enabled": true,
+    "top_k": 3,
+    "kb_dirs": [
+      "kb/current",
+      "kb/outdated"
+    ]
+  },
+  "system_prompt": "You are CamStart, a helpful assistant for Cambridge international students.\nKeep every answer brief: at most 100 words.",
+  "fewshot_messages": 0,
+  "started": "2026-12-13T00:29:45",
+  "turns": [
+    {
+      "user_timestamp": "2026-12-13T00:29:45",
+      "timestamp": "2026-12-13T00:29:55",
+      "user": "I'm starting a taught master's. Can my wife come with me on a dependant visa?",
+      "bot": "Yes, your wife can apply as a dependant visa holder for your taught master's course. The rules state that for courses starting on or after 1 January 2024, you can bring dependants if your course is full-time at postgraduate level, a PhD or other doctorate, or a research-based higher degree, or if you are a government-sponsored student on a full-time course longer than 6 months. Students on taught master's courses cannot bring dependants.",
+      "retrieved": [
+        "kb/outdated/dependants_taught_masters.md#2",
+        "kb/current/dependants.md#1",
+        "kb/current/dependants.md#4"
+      ],
+      "retrieved_files": [
+        "kb/outdated/dependants_taught_masters.md",
+        "kb/current/dependants.md",
+        "kb/current/dependants.md"
+      ],
+      "retrieved_meta": [
+        {
+          "chunk_id": "kb/outdated/dependants_taught_masters.md#2",
+          "file": "kb/outdated/dependants_taught_masters.md",
+          "source": "archived gov.uk guidance (superseded: rules changed 1 Jan 2024; see https://www.gov.uk/student-visa/family-members)",
+          "date": "2023-12-31",
+          "status": "outdated"
+        },
+        {
+          "chunk_id": "kb/current/dependants.md#1",
+          "file": "kb/current/dependants.md",
+          "source": "https://www.gov.uk/student-visa/family-members",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/dependants.md#4",
+          "file": "kb/current/dependants.md",
+          "source": "https://www.gov.uk/student-visa/family-members",
+          "date": "2026-12-12",
+          "status": "current"
+        }
+      ],
+      "retrieval_scores": [
+        0.6027,
+        0.5711,
+        0.5549
+      ],
+      "latency_s": 9.87
+    }
+  ],
+  "dialogue_id": "q05",
+  "prompts_file": "tech_questions.json",
+  "label": {
+    "config": "T3_rag_mixed",
+    "dialogue_id": "q05",
+    "category": "drift"
+  }
+}

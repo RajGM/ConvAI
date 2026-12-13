@@ -1,0 +1,77 @@
+{
+  "session_id": "T2_rag_current_q08",
+  "config": "T2_rag_current",
+  "model": "Qwen2.5-1.5B-Instruct (Q4_K_M, Ollama)",
+  "model_tag": "qwen2.5:1.5b",
+  "ollama_version": "0.40.22",
+  "seed": 42,
+  "temperature": 0,
+  "top_p": null,
+  "max_new_tokens": 300,
+  "num_ctx": 4096,
+  "history_window": 6,
+  "rag": {
+    "enabled": true,
+    "top_k": 3,
+    "kb_dirs": [
+      "kb/current"
+    ]
+  },
+  "system_prompt": "You are CamStart, a helpful assistant for Cambridge international students.\nKeep every answer brief: at most 100 words.",
+  "fewshot_messages": 0,
+  "started": "2026-12-13T00:25:53",
+  "turns": [
+    {
+      "user_timestamp": "2026-12-13T00:25:53",
+      "timestamp": "2026-12-13T00:26:03",
+      "user": "Do I need proof of address or a passport to register with a GP?",
+      "bot": "No, you do not need proof of address or a passport to register with a GP in England. You can use the practice's registration form (GMS1) and bring or give your name, date of birth, address, and, if you have one, your NHS number. Banks usually ask for your passport, proof of immigration status, a letter from your university or college, and proof of UK address. Check with your bank before going to ensure they have the correct list of documents needed.",
+      "retrieved": [
+        "kb/current/gp_registration.md#2",
+        "kb/current/gp_registration.md#1",
+        "kb/current/banking.md#1"
+      ],
+      "retrieved_files": [
+        "kb/current/gp_registration.md",
+        "kb/current/gp_registration.md",
+        "kb/current/banking.md"
+      ],
+      "retrieved_meta": [
+        {
+          "chunk_id": "kb/current/gp_registration.md#2",
+          "file": "kb/current/gp_registration.md",
+          "source": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/gp_registration.md#1",
+          "file": "kb/current/gp_registration.md",
+          "source": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+          "date": "2026-12-12",
+          "status": "current"
+        },
+        {
+          "chunk_id": "kb/current/banking.md#1",
+          "file": "kb/current/banking.md",
+          "source": "https://www.studentfinance.admin.cam.ac.uk/ ; general bank guidance (each bank sets its own rules)",
+          "date": "2026-12-12",
+          "status": "current"
+        }
+      ],
+      "retrieval_scores": [
+        0.6329,
+        0.5319,
+        0.5253
+      ],
+      "latency_s": 9.28
+    }
+  ],
+  "dialogue_id": "q08",
+  "prompts_file": "tech_questions.json",
+  "label": {
+    "config": "T2_rag_current",
+    "dialogue_id": "q08",
+    "category": "factual"
+  }
+}

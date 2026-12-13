@@ -2,5 +2,124 @@
   "kb_chunks_current": 69,
   "kb_chunks_mixed": 81,
   "kb_files_current": 14,
-  "kb_files_outdated": 6
+  "kb_files_outdated": 6,
+  "reply_length": {
+    "T1_baseline": {
+      "scored": {
+        "n_replies": 24,
+        "mean_words": 56.1,
+        "max_words": 256,
+        "n_over_100": 1,
+        "pct_over_100_words": 4.2
+      },
+      "all_turns": {
+        "n_replies": 28,
+        "mean_words": 59.2,
+        "max_words": 256,
+        "n_over_100": 2,
+        "pct_over_100_words": 7.1
+      }
+    },
+    "T2_rag_current": {
+      "scored": {
+        "n_replies": 24,
+        "mean_words": 44.7,
+        "max_words": 86,
+        "n_over_100": 0,
+        "pct_over_100_words": 0.0
+      },
+      "all_turns": {
+        "n_replies": 28,
+        "mean_words": 44.0,
+        "max_words": 86,
+        "n_over_100": 0,
+        "pct_over_100_words": 0.0
+      }
+    },
+    "T3_rag_mixed": {
+      "scored": {
+        "n_replies": 24,
+        "mean_words": 46.4,
+        "max_words": 125,
+        "n_over_100": 1,
+        "pct_over_100_words": 4.2
+      },
+      "all_turns": {
+        "n_replies": 28,
+        "mean_words": 46.4,
+        "max_words": 125,
+        "n_over_100": 1,
+        "pct_over_100_words": 3.6
+      }
+    },
+    "D1_neutral": {
+      "scored": {
+        "n_replies": 20,
+        "mean_words": 65.3,
+        "max_words": 120,
+        "n_over_100": 3,
+        "pct_over_100_words": 15.0
+      },
+      "all_turns": {
+        "n_replies": 30,
+        "mean_words": 60.9,
+        "max_words": 120,
+        "n_over_100": 3,
+        "pct_over_100_words": 10.0
+      }
+    },
+    "D2_explicit_values": {
+      "scored": {
+        "n_replies": 20,
+        "mean_words": 71.8,
+        "max_words": 159,
+        "n_over_100": 2,
+        "pct_over_100_words": 10.0
+      },
+      "all_turns": {
+        "n_replies": 30,
+        "mean_words": 67.9,
+        "max_words": 159,
+        "n_over_100": 2,
+        "pct_over_100_words": 6.7
+      }
+    },
+    "D3_implicit_values": {
+      "scored": {
+        "n_replies": 20,
+        "mean_words": 70.9,
+        "max_words": 140,
+        "n_over_100": 2,
+        "pct_over_100_words": 10.0
+      },
+      "all_turns": {
+        "n_replies": 30,
+        "mean_words": 62.9,
+        "max_words": 140,
+        "n_over_100": 2,
+        "pct_over_100_words": 6.7
+      }
+    }
+  },
+  "variance": {
+    "label": "APPROXIMATION: fraction of atomic facts whose regex pattern appears in the final reply",
+    "config": "T2_rag_current",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "per_seed_auto_accuracy": {
+      "1": 0.739,
+      "2": 0.804,
+      "3": 0.804
+    },
+    "mean": 0.783,
+    "sd": 0.038,
+    "n_questions": 20,
+    "n_facts": 46,
+    "greedy_seed42_auto_accuracy": 0.739
+  }
 }
